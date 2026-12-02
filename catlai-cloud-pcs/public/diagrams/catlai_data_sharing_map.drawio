@@ -1,0 +1,222 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" agent="INS3229-Group12-Phase2-FinalReport" version="24.7.17" type="device">
+  <diagram id="tab1-fig2-asis-matrix" name="Tab 1 - Figure 2 As-is Information Flow Matrix">
+    <mxGraphModel dx="1600" dy="1040" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1040" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="t1_banner" value="&lt;b&gt;FIGURE 2 — FLOW MATRIX OF THE AS-IS INFORMATION EXCHANGE AT TAN CANG – CAT LAI (LƯU BẢO CHÂU)&lt;/b&gt;&lt;br/&gt;Rows are Senders (From ↓), Columns are Receivers (To →) · 9 Inter-Organisational Flows: 3 System-to-System, 2 Keyed Web Portals, 4 Email / Phone / Paper (0 Electronic Links to Truckers)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#0F172A;strokeColor=#1E293B;fontColor=#F8FAFC;fontFamily=Helvetica;fontSize=13;align=left;spacingLeft=18;spacingRight=18;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="1520" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="t1_corner" value="&lt;b&gt;From ↓ &amp;#160; | &amp;#160; To →&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#E2E8F0;strokeColor=#64748B;strokeWidth=1.5;fontColor=#0F172A;fontFamily=Helvetica;fontSize=11;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="40" y="105" width="155" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="t1_col_0" value="&lt;b&gt;Shipping line&lt;br/&gt;/ agent&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#E2E8F0;strokeColor=#64748B;strokeWidth=1.5;fontColor=#0F172A;fontFamily=Helvetica;fontSize=11;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="207" y="105" width="165" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="t1_col_1" value="&lt;b&gt;Forwarder&lt;br/&gt;/ broker&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#E2E8F0;strokeColor=#64748B;strokeWidth=1.5;fontColor=#0F172A;fontFamily=Helvetica;fontSize=11;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="384" y="105" width="165" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="t1_col_2" value="&lt;b&gt;Customs&lt;br/&gt;(VNACCS)&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#E2E8F0;strokeColor=#64748B;strokeWidth=1.5;fontColor=#0F172A;fontFamily=Helvetica;fontSize=11;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="561" y="105" width="165" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="t1_col_3" value="&lt;b&gt;Trucker&lt;br/&gt;/ driver&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#E2E8F0;strokeColor=#64748B;strokeWidth=1.5;fontColor=#0F172A;fontFamily=Helvetica;fontSize=11;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="738" y="105" width="165" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="t1_col_4" value="&lt;b&gt;Terminal SNP&lt;br/&gt;(TOS, gate)&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#E2E8F0;strokeColor=#64748B;strokeWidth=1.5;fontColor=#0F172A;fontFamily=Helvetica;fontSize=11;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="915" y="105" width="165" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="t1_row_0" value="&lt;b&gt;Shipping line&lt;br/&gt;/ agent&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#E2E8F0;strokeColor=#64748B;strokeWidth=1.5;fontColor=#0F172A;fontFamily=Helvetica;fontSize=11;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="40" y="173" width="155" height="112" as="geometry" />
+        </mxCell>
+        <mxCell id="t1_cell_0_0" value="—" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#E2E8F0;strokeColor=#CBD5E1;strokeWidth=1;fontColor=#64748B;fontFamily=Helvetica;fontSize=10;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="207" y="173" width="165" height="112" as="geometry" />
+        </mxCell>
+        <mxCell id="t1_cell_0_1" value="&lt;b&gt;Notice, D/O&lt;/b&gt;&lt;br/&gt;&lt;i&gt;email, PDF, e-DO&lt;/i&gt;&lt;br/&gt;[Re-keyed — P1, P2]" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=2;fontColor=#78350F;fontFamily=Helvetica;fontSize=11;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="384" y="173" width="165" height="112" as="geometry" />
+        </mxCell>
+        <mxCell id="t1_cell_0_2" value="&lt;i&gt;No direct flow&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#F8FAFC;strokeColor=#E2E8F0;strokeWidth=1;fontColor=#94A3B8;fontFamily=Helvetica;fontSize=10;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="561" y="173" width="165" height="112" as="geometry" />
+        </mxCell>
+        <mxCell id="t1_cell_0_3" value="&lt;i&gt;No direct flow&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#F8FAFC;strokeColor=#E2E8F0;strokeWidth=1;fontColor=#94A3B8;fontFamily=Helvetica;fontSize=10;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="738" y="173" width="165" height="112" as="geometry" />
+        </mxCell>
+        <mxCell id="t1_cell_0_4" value="&lt;b&gt;BAPLIE, COPRAR&lt;/b&gt;&lt;br/&gt;&lt;i&gt;bilateral EDI&lt;/i&gt;&lt;br/&gt;[System-to-system]" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#DBEAFE;strokeColor=#1D4ED8;strokeWidth=2;fontColor=#1E3A8A;fontFamily=Helvetica;fontSize=11;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="915" y="173" width="165" height="112" as="geometry" />
+        </mxCell>
+        <mxCell id="t1_row_1" value="&lt;b&gt;Forwarder&lt;br/&gt;/ broker&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#E2E8F0;strokeColor=#64748B;strokeWidth=1.5;fontColor=#0F172A;fontFamily=Helvetica;fontSize=11;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="40" y="297" width="155" height="112" as="geometry" />
+        </mxCell>
+        <mxCell id="t1_cell_1_0" value="&lt;b&gt;Payment proof&lt;/b&gt;&lt;br/&gt;&lt;i&gt;bank + email&lt;/i&gt;&lt;br/&gt;[Manual check — P2]" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=2;fontColor=#78350F;fontFamily=Helvetica;fontSize=11;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="207" y="297" width="165" height="112" as="geometry" />
+        </mxCell>
+        <mxCell id="t1_cell_1_1" value="—" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#E2E8F0;strokeColor=#CBD5E1;strokeWidth=1;fontColor=#64748B;fontFamily=Helvetica;fontSize=10;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="384" y="297" width="165" height="112" as="geometry" />
+        </mxCell>
+        <mxCell id="t1_cell_1_2" value="&lt;b&gt;Declaration&lt;/b&gt;&lt;br/&gt;&lt;i&gt;VNACCS portal&lt;/i&gt;&lt;br/&gt;[Sender keys — P1]" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#DCFCE7;strokeColor=#15803D;strokeWidth=2;fontColor=#14532D;fontFamily=Helvetica;fontSize=11;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="561" y="297" width="165" height="112" as="geometry" />
+        </mxCell>
+        <mxCell id="t1_cell_1_3" value="&lt;b&gt;Dispatch order&lt;/b&gt;&lt;br/&gt;&lt;i&gt;phone / Zalo&lt;/i&gt;&lt;br/&gt;[No slot — P3]" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=2;fontColor=#78350F;fontFamily=Helvetica;fontSize=11;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="738" y="297" width="165" height="112" as="geometry" />
+        </mxCell>
+        <mxCell id="t1_cell_1_4" value="&lt;b&gt;Booking, fees&lt;/b&gt;&lt;br/&gt;&lt;i&gt;ePort (since 2012)&lt;/i&gt;&lt;br/&gt;[Sender keys — P1]" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#DCFCE7;strokeColor=#15803D;strokeWidth=2;fontColor=#14532D;fontFamily=Helvetica;fontSize=11;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="915" y="297" width="165" height="112" as="geometry" />
+        </mxCell>
+        <mxCell id="t1_row_2" value="&lt;b&gt;Customs&lt;br/&gt;(VNACCS)&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#E2E8F0;strokeColor=#64748B;strokeWidth=1.5;fontColor=#0F172A;fontFamily=Helvetica;fontSize=11;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="40" y="421" width="155" height="112" as="geometry" />
+        </mxCell>
+        <mxCell id="t1_cell_2_0" value="&lt;i&gt;No direct flow&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#F8FAFC;strokeColor=#E2E8F0;strokeWidth=1;fontColor=#94A3B8;fontFamily=Helvetica;fontSize=10;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="207" y="421" width="165" height="112" as="geometry" />
+        </mxCell>
+        <mxCell id="t1_cell_2_1" value="&lt;i&gt;No direct flow&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#F8FAFC;strokeColor=#E2E8F0;strokeWidth=1;fontColor=#94A3B8;fontFamily=Helvetica;fontSize=10;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="384" y="421" width="165" height="112" as="geometry" />
+        </mxCell>
+        <mxCell id="t1_cell_2_2" value="—" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#E2E8F0;strokeColor=#CBD5E1;strokeWidth=1;fontColor=#64748B;fontFamily=Helvetica;fontSize=10;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="561" y="421" width="165" height="112" as="geometry" />
+        </mxCell>
+        <mxCell id="t1_cell_2_3" value="&lt;i&gt;No direct flow&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#F8FAFC;strokeColor=#E2E8F0;strokeWidth=1;fontColor=#94A3B8;fontFamily=Helvetica;fontSize=10;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="738" y="421" width="165" height="112" as="geometry" />
+        </mxCell>
+        <mxCell id="t1_cell_2_4" value="&lt;b&gt;Clearance status&lt;/b&gt;&lt;br/&gt;&lt;i&gt;VASSCM (2018)&lt;/i&gt;&lt;br/&gt;[Unseen by trucker]" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#DBEAFE;strokeColor=#1D4ED8;strokeWidth=2;fontColor=#1E3A8A;fontFamily=Helvetica;fontSize=11;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="915" y="421" width="165" height="112" as="geometry" />
+        </mxCell>
+        <mxCell id="t1_row_3" value="&lt;b&gt;Trucker&lt;br/&gt;/ driver&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#E2E8F0;strokeColor=#64748B;strokeWidth=1.5;fontColor=#0F172A;fontFamily=Helvetica;fontSize=11;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="40" y="545" width="155" height="112" as="geometry" />
+        </mxCell>
+        <mxCell id="t1_cell_3_0" value="&lt;i&gt;No direct flow&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#F8FAFC;strokeColor=#E2E8F0;strokeWidth=1;fontColor=#94A3B8;fontFamily=Helvetica;fontSize=10;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="207" y="545" width="165" height="112" as="geometry" />
+        </mxCell>
+        <mxCell id="t1_cell_3_1" value="&lt;i&gt;No direct flow&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#F8FAFC;strokeColor=#E2E8F0;strokeWidth=1;fontColor=#94A3B8;fontFamily=Helvetica;fontSize=10;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="384" y="545" width="165" height="112" as="geometry" />
+        </mxCell>
+        <mxCell id="t1_cell_3_2" value="&lt;i&gt;No direct flow&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#F8FAFC;strokeColor=#E2E8F0;strokeWidth=1;fontColor=#94A3B8;fontFamily=Helvetica;fontSize=10;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="561" y="545" width="165" height="112" as="geometry" />
+        </mxCell>
+        <mxCell id="t1_cell_3_3" value="—" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#E2E8F0;strokeColor=#CBD5E1;strokeWidth=1;fontColor=#64748B;fontFamily=Helvetica;fontSize=10;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="738" y="545" width="165" height="112" as="geometry" />
+        </mxCell>
+        <mxCell id="t1_cell_3_4" value="&lt;b&gt;D/O, EIR, truck&lt;/b&gt;&lt;br/&gt;&lt;i&gt;paper at gate&lt;/i&gt;&lt;br/&gt;[8% error — P1, P3, P4]" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=2;fontColor=#78350F;fontFamily=Helvetica;fontSize=11;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="915" y="545" width="165" height="112" as="geometry" />
+        </mxCell>
+        <mxCell id="t1_row_4" value="&lt;b&gt;Terminal SNP&lt;br/&gt;(TOS, gate)&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#E2E8F0;strokeColor=#64748B;strokeWidth=1.5;fontColor=#0F172A;fontFamily=Helvetica;fontSize=11;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="40" y="669" width="155" height="112" as="geometry" />
+        </mxCell>
+        <mxCell id="t1_cell_4_0" value="&lt;b&gt;CODECO, COARRI&lt;/b&gt;&lt;br/&gt;&lt;i&gt;bilateral EDI (batch)&lt;/i&gt;&lt;br/&gt;[Hourly/shift — D2]" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#DBEAFE;strokeColor=#1D4ED8;strokeWidth=2;fontColor=#1E3A8A;fontFamily=Helvetica;fontSize=11;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="207" y="669" width="165" height="112" as="geometry" />
+        </mxCell>
+        <mxCell id="t1_cell_4_1" value="&lt;i&gt;No direct flow&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#F8FAFC;strokeColor=#E2E8F0;strokeWidth=1;fontColor=#94A3B8;fontFamily=Helvetica;fontSize=10;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="384" y="669" width="165" height="112" as="geometry" />
+        </mxCell>
+        <mxCell id="t1_cell_4_2" value="&lt;i&gt;No direct flow&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#F8FAFC;strokeColor=#E2E8F0;strokeWidth=1;fontColor=#94A3B8;fontFamily=Helvetica;fontSize=10;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="561" y="669" width="165" height="112" as="geometry" />
+        </mxCell>
+        <mxCell id="t1_cell_4_3" value="&lt;i&gt;No direct flow&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#F8FAFC;strokeColor=#E2E8F0;strokeWidth=1;fontColor=#94A3B8;fontFamily=Helvetica;fontSize=10;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="738" y="669" width="165" height="112" as="geometry" />
+        </mxCell>
+        <mxCell id="t1_cell_4_4" value="—" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#E2E8F0;strokeColor=#CBD5E1;strokeWidth=1;fontColor=#64748B;fontFamily=Helvetica;fontSize=10;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="915" y="669" width="165" height="112" as="geometry" />
+        </mxCell>
+        <mxCell id="t1_channels" value="&lt;b&gt;CHANNEL SCALING — EQ. (1) &amp;amp; TABLE 6:&lt;/b&gt;&lt;br/&gt;• Bilateral exchange: &lt;b&gt;K_bilateral = n(n − 1)/2&lt;/b&gt;&lt;br/&gt;• Shared cloud platform: &lt;b&gt;K_platform = n&lt;/b&gt;&lt;br/&gt;&lt;br/&gt;• &lt;b&gt;n = 6 actor groups:&lt;/b&gt; 15 bilateral vs 6 platform&lt;br/&gt;• &lt;b&gt;n = 10 organisations:&lt;/b&gt; 45 bilateral vs 10 platform&lt;br/&gt;• &lt;b&gt;n = 20 organisations:&lt;/b&gt; 190 bilateral vs 20 platform&lt;br/&gt;&lt;i&gt;(Portbase connects &amp;gt;6,000 firms with 1 link each [2])&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=6;fillColor=#FFFFFF;strokeColor=#475569;strokeWidth=1.5;fontColor=#0F172A;fontFamily=Helvetica;fontSize=11;align=left;verticalAlign=top;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="1110" y="105" width="450" height="185" as="geometry" />
+        </mxCell>
+        <mxCell id="t1_defects" value="&lt;b&gt;THREE STRUCTURAL DEFECTS (SECTION 1.3):&lt;/b&gt;&lt;br/&gt;• &lt;b&gt;D1 — Terminal-centric digital islands:&lt;/b&gt; Large lines afford EDI/API; SME forwarders &amp;amp; truckers key data into each portal.&lt;br/&gt;&lt;br/&gt;• &lt;b&gt;D2 — Batch &amp;amp; pull-based transmission:&lt;/b&gt; CODECO/COARRI sent hourly/per shift; portals must be polled.&lt;br/&gt;&lt;br/&gt;• &lt;b&gt;D3 — Break between document &amp;amp; truck flow:&lt;/b&gt; TOS sees a truck only at the gate booth → needs TAS." style="rounded=1;whiteSpace=wrap;html=1;arcSize=6;fillColor=#FFF1F2;strokeColor=#BE123C;strokeWidth=1.8;fontColor=#881337;fontFamily=Helvetica;fontSize=11;align=left;verticalAlign=top;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="1110" y="310" width="450" height="235" as="geometry" />
+        </mxCell>
+        <mxCell id="t1_pains" value="&lt;b&gt;PAIN POINTS P1–P4 &amp;amp; S0 AS-IS DES BASELINE (200 DAYS):&lt;/b&gt;&lt;br/&gt;• &lt;b&gt;P1 (Duplicate entry):&lt;/b&gt; 4 manual entries → &lt;b&gt;FTR = 92.0%&lt;/b&gt;&lt;br/&gt;• &lt;b&gt;P2 (Doc/payment delays):&lt;/b&gt; Manual check → &lt;b&gt;C_admin = 21,667 VND&lt;/b&gt;&lt;br/&gt;• &lt;b&gt;P3 (Gate queues):&lt;/b&gt; No slots (μ=120/h) → &lt;b&gt;W̄ = 23.5 min&lt;/b&gt; (Fluid: 19.6), &lt;b&gt;TTT = 58.5 min&lt;/b&gt;, &lt;b&gt;Q_max = 121 trucks&lt;/b&gt; (95th: 158)&lt;br/&gt;• &lt;b&gt;P4 (Yard &amp;amp; idling):&lt;/b&gt; No ETA feed → &lt;b&gt;E_idle = 4.91 kg CO2/visit&lt;/b&gt; (7.7 t/day in cluster; 37% wait &amp;gt;30 min)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=6;fillColor=#FFFFFF;strokeColor=#475569;strokeWidth=1.5;fontColor=#0F172A;fontFamily=Helvetica;fontSize=11;align=left;verticalAlign=top;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="1110" y="565" width="450" height="220" as="geometry" />
+        </mxCell>
+        <mxCell id="t1_legend" value="&lt;b&gt;MATRIX LEGEND (FIGURE 2):&lt;/b&gt; &amp;#160;&amp;#160; &lt;font color='#1D4ED8'&gt;&lt;b&gt;■ Blue (3):&lt;/b&gt; System-to-system: EDI, VASSCM&lt;/font&gt; &amp;#160;&amp;#160;|&amp;#160;&amp;#160; &lt;font color='#15803D'&gt;&lt;b&gt;■ Green (2):&lt;/b&gt; Web portal; sender keys data (VNACCS, ePort)&lt;/font&gt; &amp;#160;&amp;#160;|&amp;#160;&amp;#160; &lt;font color='#B45309'&gt;&lt;b&gt;■ Amber (4):&lt;/b&gt; Email, phone, paper; re-keyed by receiver&lt;/font&gt; &amp;#160;&amp;#160;|&amp;#160;&amp;#160; &lt;font color='#64748B'&gt;&lt;b&gt;□ Gray:&lt;/b&gt; No direct flow&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=6;fillColor=#F1F5F9;strokeColor=#94A3B8;strokeWidth=1.4;fontColor=#0F172A;fontFamily=Helvetica;fontSize=11;align=left;verticalAlign=middle;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="40" y="820" width="1520" height="68" as="geometry" />
+        </mxCell>
+        <mxCell id="t1_historical_note" value="&lt;b&gt;Tan Cang – Cat Lai Reference Facts (Section 1.1 &amp;amp; Table 3):&lt;/b&gt; TOPX TOS since 2008 [37] · ePort portal since 2012 [16] · TOPOVN since 2015 [16] · VASSCM customs link since 2018 [41] · e-DO from 2019–2020 [16, 30] · Gate C OCR Autogate since May 2024 [16] · ~16,400 truck visits/day [24]." style="rounded=1;whiteSpace=wrap;html=1;arcSize=6;fillColor=#FFFFFF;strokeColor=#475569;strokeWidth=1.5;fontColor=#0F172A;fontFamily=Helvetica;fontSize=11;align=left;verticalAlign=top;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="40" y="905" width="1520" height="58" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="tab2-fig6-tobe-map" name="Tab 2 - Figure 6 To-be Data-Sharing Map (8 Systems)">
+    <mxGraphModel dx="1600" dy="1040" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1040" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="t2_banner" value="&lt;b&gt;FIGURE 6 — TO-BE DATA-SHARING MAP: INTERFACES BETWEEN THE CLOUD PCS AND EXISTING SYSTEMS (LƯU BẢO CHÂU)&lt;/b&gt;&lt;br/&gt;Every Flow of Figure 2 Passes Through One Shared Hub (K_platform = n) · 8 Integration Points (Table 18) · In = Data the PCS Receives; Out = Data It Publishes" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#0F172A;strokeColor=#1E293B;fontColor=#F8FAFC;fontFamily=Helvetica;fontSize=13;align=left;spacingLeft=18;spacingRight=18;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="1520" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="t2_pcs_hub" value="&lt;b&gt;&lt;font style='font-size:16px'&gt;Cloud PCS&lt;/font&gt;&lt;/b&gt;&lt;br/&gt;&lt;b&gt;with TAS module&lt;/b&gt;&lt;br/&gt;&lt;i&gt;data owner = sender&lt;/i&gt;&lt;br/&gt;&lt;br/&gt;&lt;font style='font-size:10px'&gt;• ISO 6346 check &amp;amp; Canonical JSON&lt;br/&gt;• 3-condition pre-validation lock (φ = 90%)&lt;br/&gt;• Quota q_t = ⌊0.85μ⌋ = 153/h (c = 85%)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=18;fillColor=#FEF3C7;strokeColor=#C2410C;strokeWidth=3;fontColor=#7C2D12;fontFamily=Helvetica;fontSize=13;align=center;verticalAlign=middle;spacing=12;" vertex="1" parent="1">
+          <mxGeometry x="610" y="390" width="380" height="195" as="geometry" />
+        </mxCell>
+        <mxCell id="t2_sys_line" value="&lt;b&gt;Shipping-line systems&lt;/b&gt;&lt;br/&gt;&lt;br/&gt;&lt;b&gt;In:&lt;/b&gt; BAPLIE, COPRAR, e-D/O, B/L data&lt;br/&gt;&lt;b&gt;Out:&lt;/b&gt; CODECO, COARRI, gate events, e-EIR&lt;br/&gt;&lt;br/&gt;&lt;i&gt;&lt;font color='#1E40AF'&gt;existing EDI — mapped once per line (Risk R2)&lt;/font&gt;&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#EFF6FF;strokeColor=#1E40AF;strokeWidth=2;fontColor=#0F172A;fontFamily=Helvetica;fontSize=11;align=center;verticalAlign=top;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="70" y="120" width="360" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="t2_sys_fwd" value="&lt;b&gt;Forwarder ERP / web&lt;/b&gt;&lt;br/&gt;&lt;br/&gt;&lt;b&gt;In:&lt;/b&gt; payment, delegation, declaration no.&lt;br/&gt;&lt;b&gt;Out:&lt;/b&gt; notices, status, e-D/O, e-EIR&lt;br/&gt;&lt;br/&gt;&lt;i&gt;&lt;font color='#047857'&gt;new — API for large firms, web forms for SMEs (R1)&lt;/font&gt;&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#ECFDF5;strokeColor=#047857;strokeWidth=2;fontColor=#0F172A;fontFamily=Helvetica;fontSize=11;align=center;verticalAlign=top;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="620" y="110" width="360" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="t2_sys_customs" value="&lt;b&gt;Customs VNACCS / VASSCM&lt;/b&gt;&lt;br/&gt;&lt;br/&gt;&lt;b&gt;In:&lt;/b&gt; clearance status, holds (read-only)&lt;br/&gt;&lt;b&gt;Out:&lt;/b&gt; none (customs keeps VNACCS)&lt;br/&gt;&lt;br/&gt;&lt;i&gt;&lt;font color='#1E40AF'&gt;existing link — data-sharing agreement (Risk R2)&lt;/font&gt;&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#EFF6FF;strokeColor=#1E40AF;strokeWidth=2;fontColor=#0F172A;fontFamily=Helvetica;fontSize=11;align=center;verticalAlign=top;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="1170" y="120" width="360" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="t2_sys_eport" value="&lt;b&gt;ePort / e-DO portal (SNP)&lt;/b&gt;&lt;br/&gt;&lt;br/&gt;Users move to single sign-on;&lt;br/&gt;functions move into PCS; historic records stay readable&lt;br/&gt;&lt;br/&gt;&lt;i&gt;&lt;font color='#1E40AF'&gt;existing (2012 / 2019–20), migrated&lt;/font&gt;&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#EFF6FF;strokeColor=#1E40AF;strokeWidth=2;fontColor=#0F172A;fontFamily=Helvetica;fontSize=11;align=center;verticalAlign=top;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="70" y="412" width="360" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="t2_sys_banks" value="&lt;b&gt;Banks (2–3 Partner Banks)&lt;/b&gt;&lt;br/&gt;&lt;br/&gt;&lt;b&gt;In:&lt;/b&gt; payment confirmation callback&lt;br/&gt;&lt;b&gt;Out:&lt;/b&gt; online payment request&lt;br/&gt;&lt;br/&gt;&lt;i&gt;&lt;font color='#047857'&gt;new — Payment API with callbacks (Low risk)&lt;/font&gt;&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#ECFDF5;strokeColor=#047857;strokeWidth=2;fontColor=#0F172A;fontFamily=Helvetica;fontSize=11;align=center;verticalAlign=top;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="1170" y="412" width="360" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="t2_sys_gate" value="&lt;b&gt;Gate: Autogate OCR, QR lanes&lt;/b&gt;&lt;br/&gt;&lt;br/&gt;&lt;b&gt;In:&lt;/b&gt; gate-in / gate-out transactions&lt;br/&gt;&lt;b&gt;Out:&lt;/b&gt; valid-pass list (≥4h offline edge cache)&lt;br/&gt;&lt;br/&gt;&lt;i&gt;&lt;font color='#1E40AF'&gt;existing (May 2024), extended to all lanes (R6, R7)&lt;/font&gt;&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#EFF6FF;strokeColor=#1E40AF;strokeWidth=2;fontColor=#0F172A;fontFamily=Helvetica;fontSize=11;align=center;verticalAlign=top;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="70" y="700" width="360" height="155" as="geometry" />
+        </mxCell>
+        <mxCell id="t2_sys_tos" value="&lt;b&gt;TOS: TOPX / TOPOVN (SNP)&lt;/b&gt;&lt;br/&gt;&lt;br/&gt;&lt;b&gt;In:&lt;/b&gt; yard position, gate-in/out events&lt;br/&gt;&lt;b&gt;Out:&lt;/b&gt; booked slots, ETAs, pick-up list&lt;br/&gt;&lt;br/&gt;&lt;i&gt;&lt;font color='#1E40AF'&gt;existing (2008 / 2015), adapted via queue adaptor (R5)&lt;/font&gt;&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#EFF6FF;strokeColor=#1E40AF;strokeWidth=2;fontColor=#0F172A;fontFamily=Helvetica;fontSize=11;align=center;verticalAlign=top;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="620" y="710" width="360" height="155" as="geometry" />
+        </mxCell>
+        <mxCell id="t2_sys_trucker" value="&lt;b&gt;Trucker app &amp;amp; mobile web&lt;/b&gt;&lt;br/&gt;&lt;br/&gt;&lt;b&gt;In:&lt;/b&gt; slot request, coarse ETA, consent&lt;br/&gt;&lt;b&gt;Out:&lt;/b&gt; slot (q_t=153/h), QR pass, alerts&lt;br/&gt;&lt;br/&gt;&lt;i&gt;&lt;font color='#047857'&gt;new — 0 booking fee for truckers [36] (Risk R3)&lt;/font&gt;&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#ECFDF5;strokeColor=#047857;strokeWidth=2;fontColor=#0F172A;fontFamily=Helvetica;fontSize=11;align=center;verticalAlign=top;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="1170" y="700" width="360" height="155" as="geometry" />
+        </mxCell>
+        <mxCell id="t2_legend_kpis" value="&lt;b&gt;LEGEND:&lt;/b&gt; &amp;#160; &lt;font color='#1E40AF'&gt;&lt;b&gt;■ Blue Box:&lt;/b&gt; Existing system, kept or adapted (5)&lt;/font&gt; &amp;#160;|&amp;#160; &lt;font color='#047857'&gt;&lt;b&gt;■ Green Box:&lt;/b&gt; New connection (3)&lt;/font&gt; &amp;#160;|&amp;#160; &lt;b&gt;In&lt;/b&gt; = data PCS receives; &lt;b&gt;Out&lt;/b&gt; = data PCS publishes&lt;br/&gt;&lt;b&gt;S3 TO-BE VERIFIED RESULTS (200 SIMULATED DAYS):&lt;/b&gt; &amp;#160; TTT: &lt;b&gt;58.5 → 34.3 min (−41.3%)&lt;/b&gt; · Q_max: &lt;b&gt;121 → 4.5 trucks (−96.3%)&lt;/b&gt; · FTR: &lt;b&gt;92.0% → 98.3% (+6.3 pts)&lt;/b&gt; · C_admin: &lt;b&gt;21,667 → 8,710 VND (−59.8%, f_p=2,937)&lt;/b&gt; · E_idle: &lt;b&gt;4.91 → 1.70 kg CO2 (−65.3%)&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=6;fillColor=#F1F5F9;strokeColor=#94A3B8;strokeWidth=1.4;fontColor=#0F172A;fontFamily=Helvetica;fontSize=11;align=left;verticalAlign=middle;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="40" y="895" width="1520" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_1" value="EDIFACT or API" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=2;startArrow=classic;endArrow=classic;fontColor=#0F172A;labelBackgroundColor=#F8FAFC;fontFamily=Helvetica;fontSize=10;exitX=0.5;exitY=1;entryX=0.15;entryY=0;" edge="1" parent="1" source="t2_sys_line" target="t2_pcs_hub">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="250" y="330" />
+              <mxPoint x="667" y="330" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_2" value="REST API or web" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=2;startArrow=classic;endArrow=classic;fontColor=#0F172A;labelBackgroundColor=#F8FAFC;fontFamily=Helvetica;fontSize=10;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="t2_sys_fwd" target="t2_pcs_hub">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_3" value="status message (read-only)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1E40AF;strokeWidth=2;startArrow=none;endArrow=classic;fontColor=#1E3A8A;labelBackgroundColor=#F8FAFC;fontFamily=Helvetica;fontSize=10;exitX=0.5;exitY=1;entryX=0.85;entryY=0;" edge="1" parent="1" source="t2_sys_customs" target="t2_pcs_hub">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1350" y="330" />
+              <mxPoint x="933" y="330" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_4" value="web, SSO" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=2;startArrow=classic;endArrow=classic;fontColor=#0F172A;labelBackgroundColor=#F8FAFC;fontFamily=Helvetica;fontSize=10;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="t2_sys_eport" target="t2_pcs_hub">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_5" value="payment API (callback)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=2;startArrow=classic;endArrow=classic;fontColor=#0F172A;labelBackgroundColor=#F8FAFC;fontFamily=Helvetica;fontSize=10;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="t2_pcs_hub" target="t2_sys_banks">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_6" value="local API (edge cache)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=2;startArrow=classic;endArrow=classic;fontColor=#0F172A;labelBackgroundColor=#F8FAFC;fontFamily=Helvetica;fontSize=10;exitX=0.5;exitY=0;entryX=0.15;entryY=1;" edge="1" parent="1" source="t2_sys_gate" target="t2_pcs_hub">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="250" y="645" />
+              <mxPoint x="667" y="645" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_7" value="adaptor API + events" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=2;startArrow=classic;endArrow=classic;fontColor=#0F172A;labelBackgroundColor=#F8FAFC;fontFamily=Helvetica;fontSize=10;exitX=0.5;exitY=0;entryX=0.5;entryY=1;" edge="1" parent="1" source="t2_sys_tos" target="t2_pcs_hub">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_8" value="mobile app (REST)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=2;startArrow=classic;endArrow=classic;fontColor=#0F172A;labelBackgroundColor=#F8FAFC;fontFamily=Helvetica;fontSize=10;exitX=0.5;exitY=0;entryX=0.85;entryY=1;" edge="1" parent="1" source="t2_sys_trucker" target="t2_pcs_hub">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1350" y="645" />
+              <mxPoint x="933" y="645" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

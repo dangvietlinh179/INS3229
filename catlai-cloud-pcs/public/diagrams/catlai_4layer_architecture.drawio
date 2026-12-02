@@ -1,0 +1,110 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" agent="INS3229-Group12-Phase2-FinalReport" version="24.7.17" type="device">
+  <diagram id="fig3-tobe-5layer-architecture" name="Figure 3 - To-be 5-Layer Community-Cloud Architecture">
+    <mxGraphModel dx="1600" dy="1120" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1120" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="f3_banner" value="&lt;b&gt;FIGURE 3 — TO-BE SYSTEM ARCHITECTURE: 5-LAYER COMMUNITY-CLOUD PCS WITH TAS MODULE &amp;amp; TERMINAL SITE (LƯU BẢO CHÂU)&lt;/b&gt;&lt;br/&gt;Community Users Connect Once Through the Channel Each Can Afford · Hosted in Viet Nam (PDP Law 91/2025 &amp;amp; AWS Hanoi Local Zone [3]) · Hybrid Private Link / mTLS to On-Premise Tan Cang – Cat Lai" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#0F172A;strokeColor=#1E293B;fontColor=#F8FAFC;fontFamily=Helvetica;fontSize=13;align=left;spacingLeft=18;spacingRight=18;" vertex="1" parent="1">
+          <mxGeometry x="40" y="18" width="1520" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="u_lines" value="&lt;b&gt;Shipping lines / agents&lt;/b&gt;&lt;br/&gt;&lt;br/&gt;EDIFACT or REST API" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#EFF6FF;strokeColor=#1E40AF;strokeWidth=2;fontColor=#0F172A;fontFamily=Helvetica;fontSize=11;align=center;verticalAlign=top;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="40" y="100" width="240" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="u_fwds" value="&lt;b&gt;Forwarders / brokers&lt;/b&gt;&lt;br/&gt;&lt;br/&gt;ERP API or web" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#ECFDF5;strokeColor=#047857;strokeWidth=2;fontColor=#0F172A;fontFamily=Helvetica;fontSize=11;align=center;verticalAlign=top;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="296" y="100" width="240" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="u_trks" value="&lt;b&gt;Truckers / drivers&lt;/b&gt;&lt;br/&gt;&lt;br/&gt;Mobile app, web" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#ECFDF5;strokeColor=#047857;strokeWidth=2;fontColor=#0F172A;fontFamily=Helvetica;fontSize=11;align=center;verticalAlign=top;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="552" y="100" width="240" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="u_cust" value="&lt;b&gt;Customs VNACCS / VASSCM&lt;/b&gt;&lt;br/&gt;&lt;br/&gt;Status messages" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#EFF6FF;strokeColor=#1E40AF;strokeWidth=2;fontColor=#0F172A;fontFamily=Helvetica;fontSize=11;align=center;verticalAlign=top;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="808" y="100" width="240" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="u_bank" value="&lt;b&gt;Banks&lt;/b&gt;&lt;br/&gt;&lt;br/&gt;Payment API (callback)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#ECFDF5;strokeColor=#047857;strokeWidth=2;fontColor=#0F172A;fontFamily=Helvetica;fontSize=11;align=center;verticalAlign=top;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="1064" y="100" width="240" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="u_port" value="&lt;b&gt;Port authority / National SW&lt;/b&gt;&lt;br/&gt;&lt;br/&gt;Reports API (Phase 3)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#EFF6FF;strokeColor=#1E40AF;strokeWidth=2;fontColor=#0F172A;fontFamily=Helvetica;fontSize=11;align=center;verticalAlign=top;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="1320" y="100" width="240" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="cloud_pcs_frame" value="&lt;b&gt;CLOUD PORT COMMUNITY SYSTEM: community-cloud SaaS hosted in Viet Nam (primary data in-country)&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=4;fillColor=#F8FAFC;strokeColor=#0F172A;strokeWidth=2.5;fontColor=#0F172A;fontFamily=Helvetica;fontSize=12;align=left;verticalAlign=top;spacing=12;" vertex="1" parent="1">
+          <mxGeometry x="40" y="240" width="1520" height="575" as="geometry" />
+        </mxCell>
+        <mxCell id="layer_1_access" value="&lt;b&gt;1. Access&lt;/b&gt;&lt;br/&gt;API gateway + web application firewall (OWASP API Top 10), rate limits · web portal · mobile back end · EDIFACT endpoint" style="rounded=1;whiteSpace=wrap;html=1;arcSize=6;fillColor=#EFF6FF;strokeColor=#2563EB;strokeWidth=1.8;fontColor=#0F172A;fontFamily=Helvetica;fontSize=11;align=left;verticalAlign=top;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="70" y="290" width="1060" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="layer_2_iam" value="&lt;b&gt;2. Identity and consent&lt;/b&gt;&lt;br/&gt;Single sign-on (OAuth 2.0 / OIDC, MFA) · role-based access per tenant · forwarder-to-trucker delegation · audit log · data owner = sender" style="rounded=1;whiteSpace=wrap;html=1;arcSize=6;fillColor=#EFF6FF;strokeColor=#2563EB;strokeWidth=1.8;fontColor=#0F172A;fontFamily=Helvetica;fontSize=11;align=left;verticalAlign=top;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="70" y="380" width="1060" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="layer_3_int" value="&lt;b&gt;3. Integration&lt;/b&gt;&lt;br/&gt;EDIFACT ↔ JSON translator · REST APIs · event bus with webhooks (push, no polling — removes D2) · ISO 6346 container check" style="rounded=1;whiteSpace=wrap;html=1;arcSize=6;fillColor=#EFF6FF;strokeColor=#2563EB;strokeWidth=1.8;fontColor=#0F172A;fontFamily=Helvetica;fontSize=11;align=left;verticalAlign=top;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="70" y="470" width="1060" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="layer_4_services" value="&lt;b&gt;4. Community services&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=6;fillColor=#FFFFFF;strokeColor=#2563EB;strokeWidth=2;fontColor=#0F172A;fontFamily=Helvetica;fontSize=11;align=left;verticalAlign=top;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="70" y="560" width="1060" height="145" as="geometry" />
+        </mxCell>
+        <mxCell id="l4_pcs_sub" value="&lt;b&gt;PCS services (primary):&lt;/b&gt; e-D/O release · payment matching · customs status ·&lt;br/&gt;3-condition pre-validation lock (φ = 90%) · notifications · e-EIR · KPI dashboard" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#F8FAFC;strokeColor=#64748B;strokeWidth=1.5;fontColor=#0F172A;fontFamily=Helvetica;fontSize=11;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="92" y="598" width="565" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="l4_tas_sub" value="&lt;b&gt;TAS module (supporting):&lt;/b&gt;&lt;br/&gt;slot quotas per hour (q_t = 153 at μ = 180/h) · nearest-slot booking ·&lt;br/&gt;QR gate pass · T−4h soft hold &amp;amp; no-show rules (0 fee for truckers)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=2;fontColor=#78350F;fontFamily=Helvetica;fontSize=11;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="675" y="598" width="435" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="layer_5_data" value="&lt;b&gt;5. Data&lt;/b&gt;&lt;br/&gt;Multi-tenant database (every record carries a tenant ID; separate keys for personal data) · event store · encrypted documents · immutable backups" style="rounded=1;whiteSpace=wrap;html=1;arcSize=6;fillColor=#EFF6FF;strokeColor=#2563EB;strokeWidth=1.8;fontColor=#0F172A;fontFamily=Helvetica;fontSize=11;align=left;verticalAlign=top;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="70" y="720" width="1060" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="runs_on_frame" value="&lt;b&gt;Runs on (Table 14 Recovery Targets)&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=6;fillColor=#FFFFFF;strokeColor=#475569;strokeWidth=1.5;fontColor=#0F172A;fontFamily=Helvetica;fontSize=11;align=left;verticalAlign=top;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="1160" y="290" width="370" height="504" as="geometry" />
+        </mxCell>
+        <mxCell id="zone_a" value="&lt;b&gt;Zone A — Active&lt;/b&gt;&lt;br/&gt;Gate validation &amp;amp; pass list: Active/Active&lt;br/&gt;&lt;b&gt;RTO ≤ 5 min · RPO ≈ 0&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#ECFDF5;strokeColor=#059669;strokeWidth=1.8;fontColor=#064E3B;fontFamily=Helvetica;fontSize=11;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="1185" y="335" width="320" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="zone_b" value="&lt;b&gt;Zone B — Active&lt;/b&gt;&lt;br/&gt;Autoscaling on booking backlog per instance;&lt;br/&gt;Tracking pilot light (RTO ≤ 4 h, RPO ≤ 15 min)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#ECFDF5;strokeColor=#059669;strokeWidth=1.8;fontColor=#064E3B;fontFamily=Helvetica;fontSize=11;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="1185" y="440" width="320" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="dr_site" value="&lt;b&gt;DR site — Warm standby, second location&lt;/b&gt;&lt;br/&gt;Slot booking &amp;amp; e-D/O: &lt;b&gt;RTO ≤ 1 h · RPO ≤ 5 min&lt;/b&gt;&lt;br/&gt;&lt;i&gt;(Lesson from Oct 19–20, 2025 AWS regional outage [11])&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFFBEB;strokeColor=#B45309;strokeWidth=1.8;fontColor=#78350F;fontFamily=Helvetica;fontSize=11;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="1185" y="545" width="320" height="102" as="geometry" />
+        </mxCell>
+        <mxCell id="cf_mapping" value="&lt;b&gt;Live Prototype Serverless Mapping:&lt;/b&gt;&lt;br/&gt;Cloudflare Workers + Static Assets · D1 (SQLite) ·&lt;br/&gt;Durable Objects (SlotCoordinatorDO) · Queues · R2" style="rounded=1;whiteSpace=wrap;html=1;arcSize=6;fillColor=#F1F5F9;strokeColor=#94A3B8;strokeWidth=1.4;fontColor=#0F172A;fontFamily=Helvetica;fontSize=11;align=left;verticalAlign=middle;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="1185" y="665" width="320" height="108" as="geometry" />
+        </mxCell>
+        <mxCell id="onprem_frame" value="&lt;b&gt;Terminal site (on premises, kept): Tan Cang – Cat Lai (Saigon Newport Corporation)&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=4;fillColor=#F1F5F9;strokeColor=#475569;strokeWidth=2;dashed=1;fontColor=#0F172A;fontFamily=Helvetica;fontSize=12;align=left;verticalAlign=top;spacing=12;" vertex="1" parent="1">
+          <mxGeometry x="40" y="885" width="1520" height="195" as="geometry" />
+        </mxCell>
+        <mxCell id="onprem_tos" value="&lt;b&gt;TOS: TOPX / TOPOVN (2008 / 2015)&lt;/b&gt;&lt;br/&gt;&lt;br/&gt;Yard plan &amp;amp; crane pre-marshalling;&lt;br/&gt;receives booked slots, ETAs and pick-up lists" style="rounded=1;whiteSpace=wrap;html=1;arcSize=6;fillColor=#FFFFFF;strokeColor=#475569;strokeWidth=1.5;fontColor=#0F172A;fontFamily=Helvetica;fontSize=11;align=left;verticalAlign=top;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="70" y="932" width="460" height="125" as="geometry" />
+        </mxCell>
+        <mxCell id="onprem_eport" value="&lt;b&gt;ePort (2012) / e-DO portal (2019–20)&lt;/b&gt;&lt;br/&gt;&lt;br/&gt;Moved behind single sign-on (SSO);&lt;br/&gt;users keep one login; historic records stay readable" style="rounded=1;whiteSpace=wrap;html=1;arcSize=6;fillColor=#FFFFFF;strokeColor=#475569;strokeWidth=1.5;fontColor=#0F172A;fontFamily=Helvetica;fontSize=11;align=left;verticalAlign=top;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="570" y="932" width="460" height="125" as="geometry" />
+        </mxCell>
+        <mxCell id="onprem_gate" value="&lt;b&gt;Gate: Autogate OCR (2024) + QR readers on every lane&lt;/b&gt;&lt;br/&gt;&lt;br/&gt;Edge cache of valid passes (gate keeps working ≥4h offline);&lt;br/&gt;Gate C face images stay at the edge (PDP Law 91/2025 [29])" style="rounded=1;whiteSpace=wrap;html=1;arcSize=6;fillColor=#FFFFFF;strokeColor=#475569;strokeWidth=1.5;fontColor=#0F172A;fontFamily=Helvetica;fontSize=11;align=left;verticalAlign=top;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="1070" y="932" width="460" height="125" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=2;startArrow=classic;endArrow=classic;fontColor=#0F172A;labelBackgroundColor=#F8FAFC;fontFamily=Helvetica;fontSize=10;exitX=0.5;exitY=1;entryX=0.0789;entryY=0;" edge="1" parent="1" source="u_lines" target="cloud_pcs_frame">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=2;startArrow=classic;endArrow=classic;fontColor=#0F172A;labelBackgroundColor=#F8FAFC;fontFamily=Helvetica;fontSize=10;exitX=0.5;exitY=1;entryX=0.2474;entryY=0;" edge="1" parent="1" source="u_fwds" target="cloud_pcs_frame">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=2;startArrow=classic;endArrow=classic;fontColor=#0F172A;labelBackgroundColor=#F8FAFC;fontFamily=Helvetica;fontSize=10;exitX=0.5;exitY=1;entryX=0.4158;entryY=0;" edge="1" parent="1" source="u_trks" target="cloud_pcs_frame">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=2;startArrow=classic;endArrow=classic;fontColor=#0F172A;labelBackgroundColor=#F8FAFC;fontFamily=Helvetica;fontSize=10;exitX=0.5;exitY=1;entryX=0.5842;entryY=0;" edge="1" parent="1" source="u_cust" target="cloud_pcs_frame">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=2;startArrow=classic;endArrow=classic;fontColor=#0F172A;labelBackgroundColor=#F8FAFC;fontFamily=Helvetica;fontSize=10;exitX=0.5;exitY=1;entryX=0.7526;entryY=0;" edge="1" parent="1" source="u_bank" target="cloud_pcs_frame">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_6" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=2;startArrow=classic;endArrow=classic;fontColor=#0F172A;labelBackgroundColor=#F8FAFC;fontFamily=Helvetica;fontSize=10;exitX=0.5;exitY=1;entryX=0.9211;entryY=0;" edge="1" parent="1" source="u_port" target="cloud_pcs_frame">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_7" value="Private link / mTLS" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=2;startArrow=classic;endArrow=classic;fontColor=#0F172A;labelBackgroundColor=#F8FAFC;fontFamily=Helvetica;fontSize=10;exitX=0.171;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="cloud_pcs_frame" target="onprem_tos">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_8" value="SSO &amp;amp; history link" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=2;startArrow=classic;endArrow=classic;fontColor=#0F172A;labelBackgroundColor=#F8FAFC;fontFamily=Helvetica;fontSize=10;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="cloud_pcs_frame" target="onprem_eport">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_9" value="Valid passes to edge cache + gate events" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=2;startArrow=classic;endArrow=classic;fontColor=#0F172A;labelBackgroundColor=#F8FAFC;fontFamily=Helvetica;fontSize=10;exitX=0.829;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="cloud_pcs_frame" target="onprem_gate">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

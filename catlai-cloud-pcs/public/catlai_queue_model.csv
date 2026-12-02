@@ -1,0 +1,50 @@
+﻿GROUP 12 — TAN CANG – CAT LAI CLOUD PCS & TAS FINAL EVALUATION MODEL (INS3229)
+"Authors: Tran Ha Anh (23070526), Luu Bao Chau (23070252), Tong Thi Thanh Tuyen (23070002)"
+"Simulation: 200 days per scenario, seed=12 (gate_model.py Eqs. 2–16 + SimPy 4.1.2 verified)"
+
+"SECTION 1: FIVE KPIs & DES OUTPUTS BY SCENARIO (TABLES 19, 21–24, 200 DAYS, SEED=12)"
+Metric / KPI,Equation,Unit,Owner,S0 As-is,S1 PCS only,S2 TAS only,S3 To-be (PCS + TAS),Change (S0 -> S3)
+Service time s (CV),Table 19,min,Tuyen,3.0 (0.5),2.0 (0.3),3.0 (0.5),2.0 (0.3),-33.3%
+Gate capacity mu,Eq. (2),trucks/h,Tuyen,120,180,120,180,+50.0%
+Slot quota q_t (rho*=0.85),Eq. (6),trucks/h,Tuyen,None,None,102,153,153/h cap
+Mean gate-in wait W_bar,Eq. (5),min,Tuyen,23.4776,0.6691,1.1516,0.3124,-98.7%
+95% CI half-width,Table 21,min,Tuyen,0.9832,0.0471,0.0402,0.0118,—
+KPI 1: Truck turnaround time (TTT),Eq. (8),min,Tuyen,58.48,34.67,36.15,34.31,-41.3%
+KPI 2: Maximum gate queue (Qmax),Eq. (9),trucks,Tuyen,120.975,10.97,8.99,4.535,-96.3%
+Qmax 95th-percentile day,Table 21,trucks,Tuyen,158,24,16,10,-93.7%
+Share waiting > 30 min,Section 4.2,share,Tuyen,0.3704,0.0,0.0,0.0,-37.0 pts
+Trucks moved from preferred slot,Eq. (6),share,Tuyen,0.0,0.0,0.2728,0.0388,3.88% moved
+Pass share phi,Table 22,share,Ha Anh,0.0,0.9,0.0,0.9,90% digital pass
+KPI 3: First-time-right rate (FTR),Eq. (10–11),%,Ha Anh,92.0,98.3,92.0,98.3,+6.3 points
+Clerical time per container,Table 22,min,Ha Anh,23.6,7.04,23.6,7.04,-70.2%
+Platform fee (phi * f_p),Eq. (16),VND,Ha Anh,0.0,2643.57,0.0,2643.57,"f_p = 2,937 VND"
+KPI 4: Administrative cost (Cadmin),Eq. (12),VND,Ha Anh,21666.67,8710.24,21666.67,8710.24,-59.8%
+Stationary idle time T_idle,Eq. (13),min,Chau,35.48,12.67,13.15,12.31,-65.3%
+KPI 5: Idling CO2 per visit (Eidle),Eq. (13),kg CO2,Chau,4.91,1.75,1.82,1.7,-65.3%
+Cluster idling CO2 per day,Table 23,t CO2/day,Chau,7.71,2.75,2.86,2.68,"19,200 t/yr saved at Cat Lai"
+
+SECTION 2: 16-SLOT FLUID QUEUE (s=3.0m vs s=2.0m) & DES S0–S3 TRAJECTORIES (06:00–22:00)
+Slot #,Time Window,p_t (%),As-Is A_t,Fluid s=3.0 rho_t,Fluid s=3.0 Q_t,Fluid s=3.0 Q_bar_t,Fluid s=3.0 w_t (min),Fluid s=2.0 rho_t (mu=180),Fluid s=2.0 Q_t,Fluid s=2.0 w_t (min),DES S0 End Queue,DES S1 End Queue,"DES S2 Arrivals (q=102, c=85%)",DES S2 End Queue,"DES S3 Arrivals (q=153, c=85%)",DES S3 End Queue
+1,06:00–07:00,5.0,78.5,0.654,0.0,0.0,0.0,0.436,0.0,0.0,0.26,0.02,98.53,1.33,79.17,0.04
+2,07:00–08:00,5.0,78.5,0.654,0.0,0.0,0.0,0.436,0.0,0.0,0.29,0.03,98.72,1.1,79.03,0.04
+3,08:00–09:00,8.0,125.6,1.047,5.6,2.8,1.4,0.698,0.0,0.0,12.08,0.47,105.66,2.33,138.3,0.96
+4,09:00–10:00,11.0,172.7,1.439,58.3,31.95,15.97,0.959,0.0,0.0,65.89,5.92,112.46,3.92,155.37,1.79
+5,10:00–11:00,11.0,172.7,1.439,111.0,84.65,42.33,0.959,0.0,0.0,118.72,8.12,113.02,4.87,156.15,1.99
+6,11:00–12:00,6.0,94.2,0.785,85.2,98.1,49.05,0.523,0.0,0.0,93.48,0.05,100.73,1.55,115.32,0.36
+7,12:00–13:00,3.0,47.1,0.393,12.3,48.75,24.38,0.262,0.0,0.0,22.95,0.0,94.15,0.79,45.78,0.0
+8,13:00–14:00,6.0,94.2,0.785,0.0,2.93,1.47,0.523,0.0,0.0,8.12,0.07,100.86,1.31,97.27,0.15
+9,14:00–15:00,10.0,157.0,1.308,37.0,18.5,9.25,0.872,0.0,0.0,47.06,2.23,110.19,3.35,150.72,1.37
+10,15:00–16:00,10.0,157.0,1.308,74.0,55.5,27.75,0.872,0.0,0.0,83.97,3.18,110.25,3.63,152.03,1.64
+11,16:00–17:00,8.0,125.6,1.047,79.6,76.8,38.4,0.698,0.0,0.0,89.13,0.47,105.42,2.02,132.34,0.67
+12,17:00–18:00,6.0,94.2,0.785,53.8,66.7,33.35,0.523,0.0,0.0,64.06,0.06,100.64,1.55,94.11,0.12
+13,18:00–19:00,4.0,62.8,0.523,0.0,25.3,12.65,0.349,0.0,0.0,14.72,0.0,96.3,1.27,61.34,0.02
+14,19:00–20:00,3.0,47.1,0.393,0.0,0.0,0.0,0.262,0.0,0.0,0.6,0.0,92.87,0.88,46.38,0.0
+15,20:00–21:00,2.0,31.4,0.262,0.0,0.0,0.0,0.174,0.0,0.0,0.0,0.0,82.55,0.53,31.57,0.0
+16,21:00–22:00,2.0,31.4,0.262,0.0,0.0,0.0,0.174,0.0,0.0,0.0,0.0,49.16,0.09,31.18,0.0
+DAY,06:00–22:00,100.0,1570.0,0.818,Qmax=111.0,32.0,W_bar=19.57,0.545,Qmax=0.0,W_bar=0.00,Qmax=120.975,Qmax=10.97,1570.0,Qmax=8.99,1570.0,Qmax=4.535
+
+"SECTION 3: 10-YEAR ORDER-OF-MAGNITUDE COST-BENEFIT ESTIMATE (WHOLE TERMINAL V=5,986,000 VISITS/YR, r=10%)"
+Case,Paired Cost Level,CAPEX (bn VND),OPEX (bn VND/yr),Cost-Recovery Fee f_p (VND),Annual Benefit at Full Use (bn VND),PV Benefits (bn VND),PV Costs (bn VND),10-Yr NPV (bn VND),Benefit-Cost Ratio (BCR),Discounted Payback
+Pessimistic,High,102.16,26.55,8014.41,225.26,1184.94,265.3,919.64,4.47,Year 2
+Base,Base,32.47,10.54,2937.31,575.3,3026.24,97.23,2929.01,31.12,Year 1
+Optimistic,Low,14.62,5.13,1394.91,704.13,3703.92,46.18,3657.74,80.21,Year 1

@@ -1,0 +1,71 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "catlai-cloud-pcs",
+  "main": "src/worker/index.ts",
+  "compatibility_date": "2026-12-02",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": {
+    "enabled": true,
+    "logs": {
+      "enabled": true,
+      "head_sampling_rate": 1
+    },
+    "traces": {
+      "enabled": true,
+      "head_sampling_rate": 1
+    }
+  },
+  "assets": {
+    "directory": "./dist/client",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "catlai-pcs-db",
+      "database_id": "4a44ffc5-ecc4-4aed-b913-b72635f1eb01",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "SLOT_COORDINATOR",
+        "class_name": "SlotCoordinatorDO"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": ["SlotCoordinatorDO"]
+    }
+  ],
+  "queues": {
+    "producers": [
+      {
+        "binding": "PCS_EVENTS_QUEUE",
+        "queue": "catlai-pcs-events"
+      }
+    ],
+    "consumers": [
+      {
+        "queue": "catlai-pcs-events",
+        "max_batch_size": 10,
+        "max_batch_timeout": 1
+      }
+    ]
+  },
+  "r2_buckets": [
+    {
+      "binding": "E_DOCS_BUCKET",
+      "bucket_name": "catlai-edocs-bucket"
+    }
+  ],
+  "vars": {
+    "TERMINAL_CODE": "VNSGN-CATLAI",
+    "PCS_VERSION": "4.0-cloud-saas"
+  }
+}
