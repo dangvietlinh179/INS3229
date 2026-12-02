@@ -122,8 +122,18 @@ describe('Client UI Redesign — Clean Rendering & Core Content Integrity', () =
 
     const labHtml = renderWithLang(<QueueKpiLabPage />);
     expect(labHtml).toContain('Queue Simulation &amp; KPI Lab');
+    expect(labHtml).toContain('S0 As-is');
+    expect(labHtml).toContain('S3 PCS+TAS');
+    expect(labHtml).toContain('KPI 1 · Turnaround');
     expect(labHtml).toContain('/Group12_Final_Model.xlsx');
     expect(labHtml).toContain('/catlai_queue_model.csv');
+
+    const whatIfHtml = renderWithLang(<QueueKpiLabPage initialTab="whatif" />);
+    expect(whatIfHtml).toContain('1. Daily Traffic Volume (N)');
+    expect(whatIfHtml).toContain('2. Active Gate Lanes (L)');
+    expect(whatIfHtml).toContain('3. Gate Service Time (s)');
+    expect(whatIfHtml).toContain('Run 200-Day Browser DES Simulation');
+    expect(whatIfHtml).toContain('Live Hourly Queue &amp; Wait');
 
     const evalHtml = renderWithLang(<EvaluationPage />);
     expect(evalHtml).toContain('2,929');
