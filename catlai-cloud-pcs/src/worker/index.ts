@@ -1385,7 +1385,7 @@ app.post('/api/tas/book', async (c) => {
   });
 });
 
-// 8. POST /api/tas/cancel — Free Cancellation up to T-4h Cutoff (Table 17)
+// 8. POST /api/tas/cancel — Free Cancellation up to T-4h Cutoff (Table 18)
 app.post('/api/tas/cancel', async (c) => {
   const body = await c.req.json<Record<string, unknown>>().catch((): Record<string, unknown> => ({}));
   const date = String(body.date ?? '').trim() || DEFAULT_DEMO_DATE;
@@ -1632,7 +1632,7 @@ app.post('/api/gate/scan-qr', async (c) => {
     `${eirNo}::${row.container_no}::${expectedPlate}::${closedAt}`
   );
   const r2ObjectKey = `e-eir/${claims.dt}/${eirNo}.json`;
-  const processingSec = 120.0; // 2.0 minutes QR + OCR Gate service time s (Table 10; 4h local Gate Edge Cache)
+  const processingSec = 120.0; // 2.0 minutes QR + OCR Gate service time s (Table 11; 4h local Gate Edge Cache)
 
   const eirRecord: EirRecord = {
     eirNo,

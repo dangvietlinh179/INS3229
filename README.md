@@ -17,8 +17,8 @@ Multi-tenant **Cloud Port Community System (Cloud PCS)** & **Truck Appointment S
 | `02` | **PCS Portal (`Cổng PCS`)** | Multi-tenant RBAC views (Shipping Line, Forwarder, Customs, Trucker, Terminal), ISO 6346 check-digit gatekeeper, UN/EDIFACT (`COPRAR`/`BAPLIE`) → JSON translator, VASSCM status & payment callbacks |
 | `03` | **TAS & Gate (`Đặt lịch & Cổng`)** | 16 hourly slots (`06:00–22:00`, `153 trucks/h` quota), Eq. (6) nearest-slot suggestions, 3-condition QR lock, free slot cancellation & T−4h soft-hold release, Gate C QR+OCR scanner with Offline 4h Edge Cache & Cloudflare R2 signed `e-EIR` download |
 | `04` | **Simulation (`Mô phỏng KPI`)** | Interactive 4-scenario comparison (`S0–S3`) with live 5-KPI spotlight, What-If lab (`N`, `L` lanes, `s`, TAS toggle) running live **200-day browser DES**, hourly queue/arrival charts, sensitivity & verification tables |
-| `05` | **Cost–Benefit (`Chi phí – Lợi ích`)** | 10-year financial CBA simulator (`VND`/`USD`), NPV/BCR/payback charts, Table 29 (PCS vs. Bilateral EDI/Email), 8 technology trends (2027–2031) |
-| `06` | **Roadmap & Q&A (`Lộ trình & Hỏi đáp`)** | 36-month rollout plan, interactive 5×5 risk register (`R1–R10`), Vietnam Laws 91 & 116/2025 governance, live Viva Q&A calculator & flashcards, searchable 45 APA references |
+| `05` | **Cost–Benefit (`Chi phí – Lợi ích`)** | 10-year financial CBA simulator (`VND`/`USD`), NPV/BCR/payback charts, Table 30 (PCS vs. Bilateral EDI/Email), 8 technology trends (2027–2031) |
+| `06` | **Roadmap & Q&A (`Lộ trình & Hỏi đáp`)** | 36-month rollout plan, interactive 5×5 risk register (`R1–R10`), Vietnam Laws 91 & 116/2025 governance, live Viva Q&A calculator & flashcards, AI Transparence (Table 37) & 50 APA references |
 
 ---
 

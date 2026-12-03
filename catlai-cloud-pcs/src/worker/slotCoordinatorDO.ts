@@ -11,7 +11,7 @@ function makeIsoHoldNo(prefix4: string, serial6: string): string {
 }
 
 /**
- * Final Report Table 10 & Table 17:
+ * Final Report Table 11 & Table 18:
  * - Gate capacity with QR pass: mu = 60 * 6 / 2.0 = 180 trucks/h
  * - Hourly slot quota: q_t = floor(0.85 * 180) = 153 trucks/h (rho* = 0.85)
  */
@@ -291,7 +291,7 @@ export class SlotCoordinatorDO extends DurableObject<Env> {
       };
     }
 
-    // Release any previous active reservation for this container (free swap/cancellation up to soft-hold cutoff, Table 17)
+    // Release any previous active reservation for this container (free swap/cancellation up to soft-hold cutoff, Table 18)
     const prevBookings = this.ctx.storage.sql
       .exec<BookingRow>(
         `SELECT id, container_id, container_no, slot_index, truck_plate, dual_export_no, status, expires_at

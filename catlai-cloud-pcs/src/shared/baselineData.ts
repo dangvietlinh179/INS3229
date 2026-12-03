@@ -53,7 +53,7 @@ export interface BaselineParams {
 }
 
 /**
- * Exact As-Is Gate Cluster Parameters (Inputs sheet & Table 19/22/23)
+ * Exact As-Is Gate Cluster Parameters (Inputs sheet & Tables 20, 23–24)
  * Fluid check: mu = 120/h, W_bar = 19.56623 min (19.6), Qmax = 111.0, TTT = 54.6 min, Eidle = 4.38 kg.
  * 200-day DES (S0 As-is, seed 12): W_bar = 23.4776 ± 0.9832 min, Qmax = 120.975 (95th: 158),
  * TTT = 58.4776 min, FTR = 92.0%, Cadmin = 21,666.67 VND, Eidle = 4.9125 kg CO2.
@@ -126,7 +126,7 @@ export const PCS_ONLY_PRESET: BaselineParams = {
 };
 
 /**
- * Named Alternative: Bilateral EDI or Email Exchange (Section 4.8 & Table 29)
+ * Named Alternative: Bilateral EDI or Email Exchange (Section 4.8 & Table 30)
  * Current practice: bilateral EDI between terminal and large lines, email/PDF/Zalo for everyone else.
  * Wins on 3 non-operational criteria (near-zero CAPEX, no single point of failure, bilateral control),
  * but leaves small firms excluded, FTR at 92.0%, Cadmin at 21,667 VND (129.7 bn/yr), and zero arrival control!
@@ -141,7 +141,7 @@ export const BILATERAL_EDI_PRESET: BaselineParams = {
 };
 
 /**
- * Scenario S2: TAS Only without Cloud PCS (Table 19 & Giuliano & O'Brien, 2007 [12])
+ * Scenario S2: TAS Only without Cloud PCS (Table 20 & Giuliano & O'Brien, 2007)
  * s = 3.0 min (CV 0.5), mu = 120/h, quota qt = floor(0.85 * 120) = 102/h, c = 85%, phi = 0.
  * Reduces gate queue but displaces 27.28% of trucks (~3.6 h shift per moved truck) and leaves FTR = 92%, Cadmin = 21,667 VND!
  */
@@ -155,8 +155,8 @@ export const TAS_ONLY_NO_PCS_PRESET: BaselineParams = {
 };
 
 /**
- * Scenario S3: Proposed To-Be Design — Cloud PCS + Supporting TAS Module (Table 19 & KPIs sheet)
- * - QR pass + OCR + edge cache shortens s from 3.0 -> 2.0 min (CV 0.3, mu = 180 trucks/h; Virginia Port Authority [42])
+ * Scenario S3: Proposed To-Be Design — Cloud PCS + Supporting TAS Module (Table 20 & KPIs sheet)
+ * - QR pass + OCR + edge cache shortens s from 3.0 -> 2.0 min (CV 0.3, mu = 180 trucks/h; Virginia Port Authority, 2023)
  * - Slot quota qt = floor(0.85 * 180) = 153 trucks/h, compliance c = 85% -> only 3.88% of trucks moved!
  * - Tyard = 30.0 min, Tout = 2.0 min, TidleYard = 12.0 min kept conservative (pre-marshalling yard gain left as upside)
  * - Weighted pass share phi = 90% (ev = 1%, em = 8%) -> FTR = 98.3%, Cadmin = 8,710.24 VND (incl. phi * fp = 2,643.57 VND)
@@ -250,7 +250,7 @@ export interface FinalReportScenario {
 }
 
 /**
- * Exact 200-Day Discrete-Event Simulation (seed 12) & KPI Sheet Outputs (Tables 19, 21–24)
+ * Exact 200-Day Discrete-Event Simulation (seed 12) & KPI Sheet Outputs (Tables 20, 22–25)
  */
 export const FINAL_REPORT_SCENARIOS: Record<FinalScenarioKey, FinalReportScenario> = {
   S0: {
@@ -411,7 +411,7 @@ export const FINAL_REPORT_SCENARIO_LIST: FinalReportScenario[] = [
 ];
 
 /**
- * Exact Sensitivity & Verification Tables from DES_Results Sheet, Table 20, Table 25 & Appendix A Table 37
+ * Exact Sensitivity & Verification Tables from DES_Results Sheet, Table 21, Table 26 & Appendix A Table 38
  */
 export const FINAL_SENSITIVITY_TABLES = {
   demandGrowth: [
@@ -530,7 +530,7 @@ export interface WeightedKpi3And4Result {
 }
 
 /**
- * Exact Final Report Equations (10)–(12) & Table 22 Calculator
+ * Exact Final Report Equations (10)–(12) & Table 23 Calculator
  */
 export function computeWeightedKpi3And4(
   input: WeightedKpi3And4Input = {}
@@ -828,7 +828,7 @@ export interface FinalCbaResult {
 }
 
 /**
- * Exact Final Report Equations (14)–(16) & CBA Sheet Calculator (Tables 26–28)
+ * Exact Final Report Equations (14)–(16) & CBA Sheet Calculator (Tables 27–29)
  */
 export function evaluateFinalCba(
   overrides: Partial<FinalCbaInputs> = {}
@@ -1037,8 +1037,8 @@ export function evaluateFinalCba(
     ),
     base: evalCase(
       'base',
-      'Base Case (Tables 19–27)',
-      'Kịch bản Cơ sở (Bảng 19–27)',
+      'Base Case (Tables 20–28)',
+      'Kịch bản Cơ sở (Bảng 20–28)',
       cfg.wBarToBeBase,
       cfg.sToBeBase,
       cfg.passSharePhiBase,
@@ -1134,7 +1134,7 @@ export function evaluateFinalCba(
   const co2ShadowHighBnVnd =
     (co2SavedTonnesPerYear * cfg.co2ShadowHighUsd * cfg.usdSellingRateVnd) / 1e9;
 
-  // Table 29: Annual document cost (Bilateral EDI/email vs To-Be incl. platform)
+  // Table 30: Annual document cost (Bilateral EDI/email vs To-Be incl. platform)
   const annualDocCostEdiBnVnd =
     (asIsKpi34.cadminVnd * visitsPerYearV) / 1e9;
   const annualDocCostToBeInclPlatformBnVnd =
@@ -1177,49 +1177,53 @@ export interface GroupMemberSpec {
   midtermSections: string;
   finalReportParts: string;
   sharePercent: number;
+  shareLabel: string;
   ownedKpis: string[];
   finalFocusEn: string;
   finalFocusVi: string;
 }
 
 /**
- * Exact Authorship & Contribution Mapping from Final Report Table 1 & Table 2 (pp. iv–v)
+ * Exact Authorship & Contribution Mapping from Final Report Table 1 & Table 2 (pp. iv–vi)
  */
 export const GROUP_12_MEMBERS: GroupMemberSpec[] = [
   {
     name: 'Trần Hà Anh',
     studentId: '23070526',
     midtermSections: 'Summary, 1.1–1.2, 3.2, 4.3, 4.5, 4.7, 5.1–5.2, 5.7, App. A',
-    finalReportParts: 'Summary (Table 3), 1.1–1.2, 3.2, 4.3, 4.5, 4.7, 5.1–5.2, 5.7, Appendix A',
-    sharePercent: 33.3,
+    finalReportParts: 'Summary (Tables 3–4), 1.1–1.2, 3.2, 4.3, 4.5, 4.7, 5.1–5.2, 5.7, Appendix A',
+    sharePercent: 100 / 3,
+    shareLabel: '33⅓ %',
     ownedKpis: ['KPI 3 (FTR)', 'KPI 4 (Cadmin)'],
     finalFocusEn:
-      'Summary & Changes Since Mid-Term (Table 3), Stakeholders & As-Is/To-Be BPMN, KPI 3–4 (Eqs. 10–12), Five-KPI Comparison, 10-Year CBA (Eqs. 14–16), 36-Month Roadmap, 10-Risk Register (R1–R10) & 300-PM Work Packages',
+      'Summary & Mid-Term Feedback Response (Tables 3–4), Stakeholders & As-Is/To-Be BPMN, KPI 3–4 (Eqs. 10–12), Five-KPI Comparison (Table 25), 10-Year CBA (Eqs. 14–16, Tables 27–29), 36-Month Roadmap (Table 32), 10-Risk Register (R1–R10, Table 33) & 300-PM Work Packages (Table 38)',
     finalFocusVi:
-      'Tóm tắt & Thay đổi sau Giữa kỳ (Bảng 3), Các bên liên quan & BPMN Hiện trạng/Đề xuất, KPI 3–4 (PT 10–12), So sánh 5 KPI, Phân tích Chi phí–Lợi ích 10 năm (PT 14–16), Lộ trình 36 tháng, Sổ 10 Rủi ro (R1–R10) & Gói công việc 300 PM',
+      'Tóm tắt & Phản hồi Góp ý Giữa kỳ (Bảng 3–4), Các bên liên quan & BPMN Hiện trạng/Đề xuất, KPI 3–4 (PT 10–12), So sánh 5 KPI (Bảng 25), Phân tích Chi phí–Lợi ích 10 năm (PT 14–16, Bảng 27–29), Lộ trình 36 tháng (Bảng 32), Sổ 10 Rủi ro (R1–R10, Bảng 33) & Gói công việc 300 PM (Bảng 38)',
   },
   {
     name: 'Lưu Bảo Châu',
     studentId: '23070252',
     midtermSections: '1.3–1.4, 2.1, 3.1, 3.4, 4.4, 4.8–4.9, 5.3–5.4, AI, References',
     finalReportParts: '1.3–1.4, 2.1, 3.1, 3.4, 4.4, 4.8–4.9, 5.3–5.4, AI Transparence, References',
-    sharePercent: 33.3,
+    sharePercent: 100 / 3,
+    shareLabel: '33⅓ %',
     ownedKpis: ['KPI 5 (Eidle)'],
     finalFocusEn:
-      'Flow Matrix & Channel Count Eq. (1), Pain Points P1–P4, Cloud PCS Analysis, 5-Layer Vietnam Hybrid SaaS Architecture & RTO/RPO (Table 14), 8 Integration Points (Table 18), KPI 5 Idling CO2 Eq. (13), Bilateral EDI Comparison (Table 29), 2027–2031 Trends, Privacy (Law 91/2025) & Security (Law 116/2025), AI Declaration & 45 APA Refs',
+      'Flow Matrix & Channel Count Eq. (1), Pain Points P1–P4, Cloud PCS Analysis, 5-Layer Vietnam Hybrid SaaS Architecture & RTO/RPO (Table 15), 8 Integration Points (Table 19), KPI 5 Idling CO2 Eq. (13), Bilateral EDI Comparison (Table 30), 2027–2031 Trends (Table 31), Privacy (Law 91/2025, Table 34) & Security (Law 116/2025), AI Transparence (Table 37) & 50 APA Refs',
     finalFocusVi:
-      'Ma trận luồng & Độ phức tạp kênh PT (1), 4 Điểm nghẽn P1–P4, Cloud PCS, Kiến trúc Hybrid SaaS 5 tầng tại Việt Nam & RTO/RPO (Bảng 14), 8 Điểm tích hợp (Bảng 18), KPI 5 Phát thải CO2 PT (13), So sánh EDI song phương (Bảng 29), Xu hướng 2027–2031, Dữ liệu cá nhân (Luật 91/2025) & An ninh mạng (Luật 116/2025), Khai báo AI & 45 Tài liệu tham khảo',
+      'Ma trận luồng & Độ phức tạp kênh PT (1), 4 Điểm nghẽn P1–P4, Cloud PCS, Kiến trúc Hybrid SaaS 5 tầng tại Việt Nam & RTO/RPO (Bảng 15), 8 Điểm tích hợp (Bảng 19), KPI 5 Phát thải CO2 PT (13), So sánh EDI song phương (Bảng 30), Xu hướng 2027–2031 (Bảng 31), Dữ liệu cá nhân (Luật 91/2025, Bảng 34) & An ninh mạng (Luật 116/2025), Khai báo AI (Bảng 37) & 50 Tài liệu APA',
   },
   {
     name: 'Tống Thị Thanh Tuyền',
     studentId: '23070002',
-    midtermSections: '2.2–2.3, 3.3, 4.1–4.2, 4.6, 5.5–5.6, App. B',
-    finalReportParts: '2.2–2.3, 3.3, 4.1–4.2, 4.6, 5.5–5.6, Appendix B',
-    sharePercent: 33.3,
+    midtermSections: '2.2–2.3, 3.3, 4.1–4.2, 4.6, 5.5–5.6, App. B–C',
+    finalReportParts: '2.2–2.3, 3.3, 4.1–4.2, 4.6, 5.5–5.6, Appendices B–C',
+    sharePercent: 100 / 3,
+    shareLabel: '33⅓ %',
     ownedKpis: ['KPI 1 (TTT)', 'KPI 2 (Qmax)'],
     finalFocusEn:
-      'TAS Mechanisms & Virginia/LA-LB Evidence, 15-Message Booking/Pre-Validation Sequence (Fig. 5) & TAS Rules (qt = 153), Fluid Check Eqs. (2)–(4) & 200-Day DES Eqs. (5)–(7), KPI 1–2 (Eqs. 8–9), Sensitivity Analysis (Figs. 10–11, Table 25), Workforce Training & Sustainability, Reproducible Python/Excel Models',
+      'TAS Mechanisms & Virginia/LA-LB Evidence (Tables 11–12), 15-Message Booking/Pre-Validation Sequence (Fig. 5) & TAS Rules (Table 18, qt = 153), Fluid Check Eqs. (2)–(4), 200-Day DES Eqs. (5)–(7) & SimPy 4.1.2 Cross-Check (Table 21), KPI 1–2 (Eqs. 8–9), Sensitivity Analysis (Figs. 10–11, Table 26), Workforce Training (Table 35) & Sustainability (Table 36), Reproducible Python/Excel Models',
     finalFocusVi:
-      'Cơ chế TAS & dẫn chứng Virginia/LA-LB, Biểu đồ trình tự 15 bản tin đặt lịch/tiền kiểm (Hình 5) & Quy tắc TAS (qt = 153), Kiểm chứng Hàng đợi Dòng chảy PT (2)–(4) & Mô phỏng DES 200 ngày PT (5)–(7), KPI 1–2 (PT 8–9), Phân tích Độ nhạy (Hình 10–11, Bảng 25), Chuyển đổi Nhân sự & Bền vững, Mô hình Python/Excel tái lập',
+      'Cơ chế TAS & dẫn chứng Virginia/LA-LB (Bảng 11–12), Biểu đồ trình tự 15 bản tin đặt lịch/tiền kiểm (Hình 5) & Quy tắc TAS (Bảng 18, qt = 153), Kiểm chứng Hàng đợi Dòng chảy PT (2)–(4), Mô phỏng DES 200 ngày PT (5)–(7) & Đối chiếu SimPy 4.1.2 (Bảng 21), KPI 1–2 (PT 8–9), Phân tích Độ nhạy (Hình 10–11, Bảng 26), Đào tạo Nhân sự (Bảng 35) & Bền vững (Bảng 36), Mô hình Python/Excel tái lập',
   },
 ];

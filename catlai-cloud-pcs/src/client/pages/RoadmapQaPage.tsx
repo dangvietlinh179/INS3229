@@ -55,52 +55,57 @@ const FINAL_RISK_REGISTER: FinalRiskItem[] = [
   { id: 'R10', riskEn: 'Staff resistance & job-loss anxiety', riskVi: 'Nhân sự lo ngại mất việc và ngại thay đổi', likelihood: 3, impact: 3, score: 9, mitigationEn: 'Redeploy freed ~17m/box clerical time to exception/help desk; 8–40h training.', mitigationVi: 'Điều chuyển sang xử lý ngoại lệ & trợ giúp; đào tạo 8–40 giờ.', ownerEn: 'HR', ownerVi: 'Nhân sự (HR)', triggerEn: 'Low training attendance', triggerVi: 'Tham gia đào tạo thấp' },
 ];
 
-const ALL_45_REFERENCES: Array<{ num: number; text: string }> = [
-  { num: 1, text: 'Abdelmagid, A. M., Gheith, M. S., & Eltawil, A. B. (2022). A comprehensive review of the truck appointment scheduling models. Transport Reviews, 42(1), 102–126.' },
-  { num: 2, text: 'Amazon Web Services. (n.d.). Scaling critical infrastructure while reducing resource consumption using AWS with Portbase [Case study].' },
-  { num: 3, text: 'Amazon Web Services. (2026, June 19). General availability of a new AWS Local Zone in Hanoi, Vietnam.' },
-  { num: 4, text: 'Caldeirinha, V., et al. (2020). The impact of port community systems (PCS) characteristics on performance. Research in Transportation Economics, 80.' },
-  { num: 5, text: 'Carlan, V., Sys, C., & Vanelslander, T. (2016). How port community systems can contribute to port competitiveness. RTBM, 19, 51–64.' },
-  { num: 6, text: 'Châu Anh. (2026, July 1). Luật An ninh mạng 2025: 15% investment requirement. Thị trường Tài chính Tiền tệ.' },
-  { num: 7, text: 'Digital Container Shipping Association. (2023). DCSA member carriers commit to 100% eBL by 2030.' },
-  { num: 8, text: 'DP World Australia. (2023, Nov 28). Update on cybersecurity incident [3-day landside stoppage].' },
-  { num: 9, text: 'Giap, V.-T. (2026a). Lecture 5: Role of web applications in logistics. INS3229, VNU-IS.' },
-  { num: 10, text: 'Giap, V.-T. (2026b). Lecture 8: Role of cloud computing in logistics & SCM. INS3229, VNU-IS.' },
-  { num: 11, text: 'Giap, V.-T. (2026c). Lecture 9: Cloud under the hood (RTO/RPO, Oct 19–20, 2025 AWS outage). INS3229, VNU-IS.' },
-  { num: 12, text: 'Giuliano, G., & O’Brien, T. (2007). Terminal gate appointment system at LA/LB. Transp. Res. Part D, 12(7), 460–473.' },
-  { num: 13, text: 'Gracia, M. D., Mar-Ortiz, J., & Vargas, M. (2025). Truck appointment scheduling: A review. Mathematics, 13(3), 503.' },
-  { num: 14, text: 'Heilig, L., & Voß, S. (2017). Information systems in seaports. Information Technology and Management, 18(3), 179–201.' },
-  { num: 15, text: 'High-Level Commission on Carbon Prices. (2017). Report on Carbon Prices [US$40–100/tCO₂]. World Bank.' },
-  { num: 16, text: 'Hoàng Liêm, & Quang Quý. (2025, July 11). Xây dựng trung tâm cảng biển thông minh [ePort 2012, TOPOVN 2015, e-DO 2019, OCR May 2024]. Nhân Dân.' },
-  { num: 17, text: 'Huynh, N., & Walton, C. M. (2008). Robust scheduling of truck arrivals at marine terminals. J. Transp. Eng., 134(8), 347–353.' },
-  { num: 18, text: 'IDOM. (2023). Smart and sustainable ports: Tools for implementing PCS (IDB-TN-02754).' },
-  { num: 19, text: 'IPCC. (2006). 2006 IPCC guidelines for national greenhouse gas inventories [EF = 2.68 kg CO₂/L].' },
-  { num: 20, text: 'ITviec. (n.d.). Báo cáo lương IT 2025–2026 [Median back-end salary 37.8M VND/month].' },
-  { num: 21, text: 'JobOKO. (n.d.). Tài xế container tại TP.HCM [16–35M VND/month, base 25M].' },
-  { num: 22, text: 'Lange, A.-K., et al. (2020). Defining the quota of truck appointment systems. HICL Vol. 30, 211–246.' },
-  { num: 23, text: 'Lange, A.-K., Nellen, N., & Jahn, C. (2022). Truck appointment systems: Improvements & limits. HICL Vol. 33, 615–655.' },
-  { num: 24, text: 'Le Thu, & Ha Thanh. (2022). Urgently reducing congestion at Cat Lai port [16,400 trucks/day, 2–3h waits]. Vietnam Customs News.' },
-  { num: 25, text: 'Lim, H. (2003). Exhaust emissions from idling heavy duty diesel trucks (SAE 2003-01-0288) [f = 3.1 L/h].' },
-  { num: 26, text: 'Moros-Daza, A., Amaya-Mier, R., & Paternina-Arboleda, C. (2020). Port community systems: Literature review. Transp. Res. Part A, 133, 27–46.' },
-  { num: 27, text: 'Nadi, A., et al. (2022). Advisory-based time slot management system at container gates. TRR, 2676(10), 656–669.' },
-  { num: 28, text: 'National Assembly of Viet Nam. (2025a). Luật An ninh mạng số 116/2025/QH15 (in force 1 July 2026).' },
-  { num: 29, text: 'National Assembly of Viet Nam. (2025b). Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15 (in force 1 Jan 2026).' },
-  { num: 30, text: 'Nguyễn Huyền. (2024, March 13). Tân Cảng Sài Gòn hành trình 35 năm [e-DO 2020]. Thị trường Tài chính Tiền tệ.' },
-  { num: 31, text: 'Pagano, A. M., & Liotine, M. (2020). Technology in supply chain management and logistics. Elsevier.' },
-  { num: 32, text: 'Phan, M.-H., & Kim, K. H. (2016). Collaborative truck scheduling and appointments. Transp. Res. Part B, 86, 37–50.' },
-  { num: 33, text: 'Tuổi Trẻ. (2025, Dec 24). Phương án làm đường liên cảng Cát Lái – Phú Hữu rộng 60m (hoàn thành cuối 2028).' },
-  { num: 34, text: 'Portbase. (n.d.). Hinterland Container Notification: Costs [€0.40/container + €11.36/month].' },
-  { num: 35, text: 'Prime Minister of Viet Nam. (2025). Quyết định số 232/QĐ-TTg [Vietnam Carbon Market pilot 2025–2028, official 2029].' },
-  { num: 36, text: 'Sahu, S. P., Saragiotis, P., & Ollivier, P. (Eds.). (2023). Port community systems: Lessons from global experience. World Bank & IAPH.' },
-  { num: 37, text: 'Saigon Newport Corporation. (n.d.). Our history [TOPX TOS since 2008].' },
-  { num: 38, text: 'Toka, A., et al. (2013). Cloud computing in supply chain management: An overview. IGI Global.' },
-  { num: 39, text: 'Tiền Phong. (2026, July 24). TPHCM xoay trục gần 100 cảng biển thế nào? [HCMC port relocation study].' },
-  { num: 40, text: 'Văn Khoa. (2026, Nov 12). Cập nhật giá xăng dầu [Diesel 0.05S = 26,820 VND/L]. Báo Lâm Đồng.' },
-  { num: 41, text: 'Viet Nam News. (2018, Aug 27). HCM City launches automated seaport customs management [VASSCM since 2018].' },
-  { num: 42, text: 'Virginia Port Authority. (2023). TRS 2.0 final report [Gate time 6 → ≤3 min; compliance 96–100%]. FHWA.' },
-  { num: 43, text: 'Webgia. (2026, Nov 16). Tỷ giá ngoại tệ Vietcombank [USD 25,910 VND; EUR 29,169.6 VND].' },
-  { num: 44, text: 'World Bank. (2023, Nov 1). Port community systems: Driving trade [Portbase €245M/yr; Dubai 42.47M docs removed].' },
-  { num: 45, text: 'Zhao, W., & Goodchild, A. V. (2013). Using TAS to improve yard efficiency. Maritime Economics & Logistics, 15(1), 101–119.' },
+const ALL_50_APA_REFERENCES: string[] = [
+  'Abdelmagid, A. M., Gheith, M. S., & Eltawil, A. B. (2022). A comprehensive review of the truck appointment scheduling models and directions for future research. Transport Reviews, 42(1), 102–126. https://doi.org/10.1080/01441647.2021.1955034',
+  'Amazon Web Services. (n.d.). Scaling critical infrastructure while reducing resource consumption using AWS with Portbase [Case study]. Retrieved November 5, 2026, from https://aws.amazon.com/solutions/case-studies/portbase/',
+  'Amazon Web Services. (2025). Summary of the Amazon DynamoDB service disruption in the Northern Virginia (US-EAST-1) Region. https://aws.amazon.com/message/101925/',
+  'Amazon Web Services. (2026, June 19). Announcing the general availability of a new AWS Local Zone in Hanoi, Vietnam. https://aws.amazon.com/about-aws/whats-new/2026/06/aws-local-zones-hanoi-vietnam/',
+  'A.P. Møller – Mærsk A/S. (2017, August 16). Interim report Q2 2017 [Company announcement]. https://investor.maersk.com/news-releases/news-release-details/interim-report-q2-2017',
+  'Caldeirinha, V., Felício, J. A., Salvador, A. S., Nabais, J., & Pinho, T. (2020). The impact of port community systems (PCS) characteristics on performance. Research in Transportation Economics, 80, Article 100818. https://doi.org/10.1016/j.retrec.2020.100818',
+  'Carlan, V., Sys, C., & Vanelslander, T. (2016). How port community systems can contribute to port competitiveness: Developing a cost–benefit framework. Research in Transportation Business & Management, 19, 51–64. https://doi.org/10.1016/j.rtbm.2016.03.009',
+  'Digital Container Shipping Association. (2023, February 15). DCSA’s member carriers commit to a fully standardised, electronic bill of lading by 2030 [Press release]. https://dcsa.org/newsroom/dcsas-member-carriers-commit-to-a-fully-standardised-electronic-bill-of-lading-by-2030',
+  'DP World Australia. (2023, November 28). Media statement: Update on cybersecurity incident. https://www.dpworld.com/australia/news/releases/media-statement-update-on-cybersecurity-incident/',
+  'Giap, V.-T. (2026a). Lecture 5: Role of web applications in logistics [Lecture slides]. INS3229, Faculty of Engineering and Technology, International School, Vietnam National University, Hanoi.',
+  'Giap, V.-T. (2026b). Lecture 8: Role of cloud computing in logistics and supply chain management [Lecture slides]. INS3229, Faculty of Engineering and Technology, International School, Vietnam National University, Hanoi.',
+  'Giap, V.-T. (2026c). Lecture 9: Cloud under the hood – How it runs logistics [Lecture slides]. INS3229, Faculty of Engineering and Technology, International School, Vietnam National University, Hanoi.',
+  'Giuliano, G., & O’Brien, T. (2007). Reducing port-related truck emissions: The terminal gate appointment system at the Ports of Los Angeles and Long Beach. Transportation Research Part D: Transport and Environment, 12(7), 460–473. https://doi.org/10.1016/j.trd.2007.06.004',
+  'Gracia, M. D., Mar-Ortiz, J., & Vargas, M. (2025). Truck appointment scheduling: A review of models and algorithms. Mathematics, 13(3), Article 503. https://doi.org/10.3390/math13030503',
+  'Heilig, L., & Voß, S. (2017). Information systems in seaports: A categorization and overview. Information Technology and Management, 18(3), 179–201. https://doi.org/10.1007/s10799-016-0269-1',
+  'High-Level Commission on Carbon Prices. (2017). Report of the High-Level Commission on Carbon Prices. World Bank. https://business.columbia.edu/sites/default/files-efs/imce-uploads/Joseph_Stiglitz/CarbonPricing_FullReport.pdf',
+  'Hoàng Liêm, & Quang Quý. (2025, July 11). Xây dựng trung tâm cảng biển thông minh – Bài 1: Từng bước thông minh và hiện đại hóa cảng biển [Building a smart seaport hub – Part 1: Step by step towards smart and modern seaports]. Nhân Dân. https://nhandan.vn/xay-dung-trung-tam-cang-bien-thong-minh-post892988.html',
+  'Huynh, N., & Walton, C. M. (2008). Robust scheduling of truck arrivals at marine container terminals. Journal of Transportation Engineering, 134(8), 347–353. https://doi.org/10.1061/(ASCE)0733-947X(2008)134:8(347)',
+  'IDOM. (2023). Smart and sustainable ports: Tools for implementing port community systems (K. Lucenti & C. Marquez, Eds.; Technical Note No. IDB-TN-02754). Inter-American Development Bank. https://doi.org/10.18235/0005053',
+  'Intergovernmental Panel on Climate Change. (2006). 2006 IPCC guidelines for national greenhouse gas inventories: Vol. 2. Energy. Institute for Global Environmental Strategies. https://www.ipcc-nggip.iges.or.jp/public/2006gl/vol2.html',
+  'International Maritime Organization. (n.d.). Maritime single window. Retrieved December 3, 2026, from https://www.imo.org/en/ourwork/facilitation/pages/maritimesinglewindow-default.aspx',
+  'ITviec. (n.d.). Báo cáo lương & thị trường tuyển dụng IT 2025–2026 [IT salary and recruitment market report 2025–2026]. Retrieved December 2, 2026, from https://itviec.com/blog/bao-cao-luong-it',
+  'JobOKO. (n.d.). Tài xế container tại Hồ Chí Minh [Container truck driver jobs in Ho Chi Minh City] [Job listings]. Retrieved December 2, 2026, from https://vn.joboko.com/viec-lam-tai-xe-container-tai-ho-chi-minh-xvi6593300',
+  'Lange, A.-K., Kreuz, F., Langkau, S., Jahn, C., & Clausen, U. (2020). Defining the quota of truck appointment systems. In C. Jahn, W. Kersten, & C. M. Ringle (Eds.), Data science in maritime and city logistics (Vol. 30, pp. 211–246). epubli. https://doi.org/10.15480/882.3148',
+  'Lange, A.-K., Nellen, N., & Jahn, C. (2022). Truck appointment systems: How can they be improved and what are their limits? In W. Kersten, C. Jahn, T. Blecker, & C. M. Ringle (Eds.), Changing tides (Vol. 33, pp. 615–655). epubli. https://doi.org/10.15480/882.4706',
+  'Lê Hoa. (2025, February 28). Tân Cảng Sài Gòn xây dựng hệ sinh thái kết nối liền mạch giữa sản xuất, logistics và tối ưu hóa chi phí. Tạp chí Công Thương. https://tapchicongthuong.vn/tan-cang-sai-gon-xay-dung-he-sinh-thai-ket-noi-lien-mach-giua-san-xuat--logistics-va-toi-uu-hoa-chi-phi-133560.htm',
+  'Le Thu, & Ha Thanh. (2022). Urgently reducing congestion and facilitating logistics at Cat Lai port. Vietnam Customs News. https://english.haiquanonline.com.vn/urgently-reducing-congestion-and-facilitating-logistics-at-cat-lai-port-22720.html',
+  'Lim, H. (2003). Study of exhaust emissions from idling heavy duty diesel trucks and commercially available idle reducing devices (SAE Technical Paper 2003-01-0288). SAE International. https://doi.org/10.4271/2003-01-0288',
+  'Moros-Daza, A., Amaya-Mier, R., & Paternina-Arboleda, C. (2020). Port community systems: A structured literature review. Transportation Research Part A: Policy and Practice, 133, 27–46. https://doi.org/10.1016/j.tra.2019.12.021',
+  'Nadi, A., Nugteren, A., Snelder, M., van Lint, J. W. C., & Rezaei, J. (2022). Advisory-based time slot management system to mitigate waiting time at container terminal gates. Transportation Research Record, 2676(10), 656–669. https://doi.org/10.1177/03611981221090940',
+  'National Assembly of Viet Nam. (2025a). Luật An ninh mạng số 116/2025/QH15 [Cybersecurity Law No. 116/2025/QH15]. https://thuvienphapluat.vn/van-ban/Cong-nghe-thong-tin/Luat-An-ninh-mang-2025-so-116-2025-QH15-666020.aspx',
+  'National Assembly of Viet Nam. (2025b). Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15 [Law on Personal Data Protection No. 91/2025/QH15]. https://thuvienphapluat.vn/van-ban/Cong-nghe-thong-tin/Luat-Bao-ve-du-lieu-ca-nhan-2025-91-2025-QH15-625628.aspx',
+  'Nguyễn Huyền. (2024, March 13). Tân Cảng Sài Gòn hành trình 35 năm vươn tầm thế giới. Thị trường Tài chính Tiền tệ. https://thitruongtaichinhtiente.vn/tan-cang-sai-gon-hanh-trinh-35-nam-vuon-tam-the-gioi-57630.html',
+  'OWASP API Security Project. (2023). OWASP top 10 API security risks – 2023. OWASP Foundation. https://owasp.org/API-Security/editions/2023/en/0x11-t10/',
+  'Pagano, A. M., & Liotine, M. (2020). Technology in supply chain management and logistics: Current practice and future applications. Elsevier.',
+  'Pham, T. (2026, September 15). The IT services boom in Southeast Asia: Market size, trends & growth for 2026. Saigon Technology. https://saigontechnology.com/blog/vietnam-it-outsourcing-market/',
+  'Phan, M.-H., & Kim, K. H. (2016). Collaborative truck scheduling and appointments for trucking companies and container terminals. Transportation Research Part B: Methodological, 86, 37–50. https://doi.org/10.1016/j.trb.2016.01.006',
+  'Phương án làm đường liên cảng TP.HCM rộng 60m, mở trục giao thông mới cho xe chở hàng. (2025, December 24). Tuổi Trẻ. https://tuoitre.vn/phuong-an-lam-duong-lien-cang-tp-hcm-rong-60m-mo-truc-giao-thong-moi-cho-xe-cho-hang-20251224152224192.htm',
+  'Portbase. (n.d.). Hinterland Container Notification: Costs. Retrieved December 2, 2026, from https://www.portbase.com/en/programs/hinterland/costs/',
+  'Prime Minister of Viet Nam. (2025). Quyết định số 232/QĐ-TTg phê duyệt Đề án thành lập và phát triển thị trường các-bon tại Việt Nam. https://dcc.mae.gov.vn/noidung/Lists/VanBanDieuHanh/Attachments/33/232-qđ-ttg.pdf',
+  'Sahu, S. P., Saragiotis, P., & Ollivier, P. (Eds.). (2023). Port community systems: Lessons from global experience. World Bank; International Association of Ports and Harbors. https://openknowledge.worldbank.org/bitstreams/7ce8dba5-65d8-4718-bf4d-96768d2ba683/download',
+  'Saigon Newport Corporation. (n.d.). Our history. Retrieved November 5, 2026, from https://saigonnewport.com.vn/en/our-history.html',
+  'Toka, A., Aivazidou, E., Antoniou, A., & Arvanitopoulos-Darginis, K. (2013). Cloud computing in supply chain management: An overview. In D. Graham, I. Manikas, & D. Folinas (Eds.), E-logistics and e-supply chain management (pp. 218–231). IGI Global. https://doi.org/10.4018/978-1-4666-3914-0.ch012',
+  'TPHCM xoay trục gần 100 cảng biển thế nào? (2026, July 24). Tiền Phong. https://tienphong.vn/tphcm-xoay-truc-gan-100-cang-bien-the-nao-post1861640.tpo',
+  'Văn Khoa. (2026, November 12). Cập nhật giá xăng dầu hôm nay 12/11/2026: Giá xăng giảm gần 1.500 đồng/lít từ 15h, dầu mazut giảm mạnh. Báo Lâm Đồng. https://baolamdong.vn/print/474004.html',
+  'Viet Nam News. (2018, August 27). HCM City launches automated system for seaport customs management. https://vietnamnews.vn/economy/464635/hcm-city-launches-automated-system-for-seaport-customs-management.html',
+  'Virginia Port Authority. (2023). Advanced Transportation and Congestion Management Technologies final report: Truck Reservation System expansion (TRS 2.0) and automated workflow data model (Cooperative Agreement No. 693JJ31850008). Federal Highway Administration. https://ops.fhwa.dot.gov/fastact/atcmtd/2017/awards/PoVA%20-%20ATCMTD%20Final%20Report.pdf',
+  'Webgia. (2026, November 16). Tỷ giá ngoại tệ Vietcombank ngày 16/11/2026. https://webgia.com/ty-gia/vietcombank/16-11-2026.html',
+  'World Bank. (2023, November 1). Port community systems: Driving trade in the 21st century. https://www.worldbank.org/en/topic/trade/publication/port-community-systems-driving-trade-in-the-21st-century',
+  'Zhao, W., & Goodchild, A. V. (2013). Using the truck appointment system to improve yard efficiency in container terminals. Maritime Economics & Logistics, 15(1), 101–119. https://doi.org/10.1057/mel.2012.23',
 ];
 
 export default function RoadmapQaPage(): React.ReactElement {
@@ -155,8 +160,8 @@ export default function RoadmapQaPage(): React.ReactElement {
 
   const filteredRefs = useMemo(() => {
     const q = refQuery.trim().toLowerCase();
-    if (!q) return ALL_45_REFERENCES;
-    return ALL_45_REFERENCES.filter((r) => String(r.num) === q || r.text.toLowerCase().includes(q));
+    if (!q) return ALL_50_APA_REFERENCES;
+    return ALL_50_APA_REFERENCES.filter((entry) => entry.toLowerCase().includes(q));
   }, [refQuery]);
 
   const haAnhCalc = useMemo(() => {
@@ -291,10 +296,10 @@ export default function RoadmapQaPage(): React.ReactElement {
       },
       {
         tag: '10-Yr CBA & Governance',
-        qEn: 'Why is the project insensitive to cost overruns, yet PCS projects still stall despite BCR = 31.1×?',
-        qVi: 'Vì sao dự án ít nhạy với đội vốn nhưng nhiều dự án PCS vẫn khó triển khai dù BCR = 31,1×?',
-        aEn: 'Annualised cost is 15.82 bn VND/yr vs 575.3 bn/yr benefits — break-even needs only 0.78 min saved idling per truck (Pessimistic BCR still 4.5×). Projects stall due to an incentive split: 84% of benefits (482 bn/yr) accrue to truckers while the terminal/platform bears CAPEX — so co-funding and a low ~2,937 ₫ fee are essential.',
-        aVi: 'Chi phí quy đổi chỉ 15,82 tỷ/năm so với 575,3 tỷ lợi ích — chỉ cần giảm 0,78 phút chờ là hòa vốn (Bi quan BCR vẫn 4,5×). Tuy nhiên 84% lợi ích thuộc về nhà xe còn cảng/nền tảng chịu vốn đầu tư, nên cần đồng tài trợ và giữ phí thấp.',
+        qEn: 'Why is the project insensitive to cost overruns, yet PCS projects still stall despite BCR ≈ 30×?',
+        qVi: 'Vì sao dự án ít nhạy với đội vốn nhưng nhiều dự án PCS vẫn khó triển khai dù BCR ≈ 30×?',
+        aEn: 'Annualised cost is 15.82 bn VND/yr vs 575.3 bn/yr benefits — break-even needs only 0.78 min saved idling per truck (Pessimistic BCR still 4.5×; Table 29 rounds exact BCR 31.1× to ~30× and NPV 2,929 bn to ≈ 2,930 bn). Projects stall due to an incentive split: 84% of benefits (482 bn/yr) accrue to truckers while the terminal/platform bears CAPEX — so co-funding and a low ~2,937 ₫ fee are essential.',
+        aVi: 'Chi phí quy đổi chỉ 15,82 tỷ/năm so với 575,3 tỷ lợi ích — chỉ cần giảm 0,78 phút chờ là hòa vốn (Bi quan BCR vẫn 4,5×; Bảng 29 làm tròn bậc độ lớn BCR 31,1× thành ~30× và NPV 2.929 tỷ thành ≈ 2.930 tỷ). Tuy nhiên 84% lợi ích thuộc về nhà xe còn cảng/nền tảng chịu vốn đầu tư, nên cần đồng tài trợ và giữ phí thấp.',
       },
       {
         tag: 'Sequencing & Limits',
@@ -320,7 +325,7 @@ export default function RoadmapQaPage(): React.ReactElement {
         aVi: 'Chờ cổng giảm từ 23,48p còn 0,31p (giữ nguyên 12p chờ cẩu bãi) giúp giảm 65,3% phát thải (19.201 tấn CO₂/năm). Do sàn các-bon VN vận hành chính thức từ 2029 nên giá trị bóng 19,9–49,7 tỷ được tách riêng khỏi NPV.',
       },
       {
-        tag: 'Table 29: PCS vs EDI',
+        tag: 'Table 30: PCS vs EDI',
         qEn: 'Which 3 criteria does Bilateral EDI/Email win honestly, and why does Cloud PCS still win overall?',
         qVi: 'EDI/Email thực sự thắng ở 3 tiêu chí nào, và vì sao tổng thể Cloud PCS vẫn vượt trội?',
         aEn: 'EDI/Email wins on: (1) near-zero up-front CAPEX vs 32.5 bn VND; (2) no single point of failure; (3) bilateral partner control with zero platform governance. Cloud PCS wins all 7 operational criteria: O(n) channels, SME reach, real-time webhooks, 98.3% FTR, gate queues (4.5 vs 121), and document costs (52.1 vs 129.7 bn VND/yr).',
@@ -330,24 +335,24 @@ export default function RoadmapQaPage(): React.ReactElement {
         tag: 'Laws 91 & 116/2025',
         qEn: 'How are Gate C facial images and tenant APIs protected under Vietnam’s 2025–2026 laws?',
         qVi: 'Ảnh khuôn mặt tại Autogate Cổng C và API đa thuê bao được bảo vệ ra sao theo luật 2025–2026?',
-        aEn: 'Under PDP Law 91/2025, Gate C Autogate face images are processed strictly at the gate edge and never uploaded to Cloud PCS; driver IDs are masked and purged after 12 months. Under Cybersecurity Law 116/2025, 15% of CAPEX funds security: OWASP object-level tenant_id checks, MFA, mTLS, and immutable backups.',
-        aVi: 'Theo Luật BVDLCN 91/2025, ảnh khuôn mặt chỉ xử lý tại biên ở cổng, tuyệt đối không đẩy lên Cloud; CCCD che mờ và xóa sau 12 tháng. Luật An ninh mạng 116/2025: dành 15% vốn cho bảo mật, kiểm tra tenant_id mức đối tượng, MFA, mTLS và sao lưu bất biến.',
+        aEn: 'Under PDP Law 91/2025 (Table 34), Gate C Autogate face images are processed strictly at the gate edge and never uploaded to Cloud PCS; driver IDs are masked and purged after 12 months. Under Cybersecurity Law 116/2025 Art. 38(1), state agencies and SOEs (including wholly state-owned SNP) must allocate ≥ 15% of digital-transformation CAPEX to cybersecurity (kept as a prudent benchmark even if private-led), funding OWASP object-level tenant_id checks, MFA, mTLS, and immutable backups.',
+        aVi: 'Theo Luật BVDLCN 91/2025 (Bảng 34), ảnh khuôn mặt chỉ xử lý tại biên ở cổng, tuyệt đối không đẩy lên Cloud; CCCD che mờ và xóa sau 12 tháng. Luật An ninh mạng 116/2025 Điều 38(1) bắt buộc cơ quan nhà nước và DNNN (như SNP 100% vốn nhà nước) dành ≥ 15% vốn chuyển đổi số cho an ninh mạng (vẫn giữ làm chuẩn thận trọng nếu tư nhân đầu tư) để triển khai kiểm tra tenant_id mức đối tượng, MFA, mTLS và sao lưu bất biến.',
       },
     ],
     thanh_tuyen: [
       {
-        tag: '3-Step Verification',
+        tag: '4-Step Verification (Table 21)',
         qEn: 'How did you verify that the Python DES code has no bugs before trusting its 200-day results?',
-        qVi: 'Bạn kiểm chứng mã mô phỏng DES bằng 3 bước nào trước khi tin dùng kết quả 200 ngày?',
-        aEn: '(1) Deterministic mode (randomness off, s=3.0m): DES gives W̄ = 19.47m & Qmax = 111 vs Fluid 19.57m & 111 (−0.5%); (2) 200 random days (seed 12): W̄ = 23.5 ± 1.0m (CI ≈ ±4%); (3) Low-demand check (−20% volume, s=2.0m): W̄ = 0.14m ≈ 0 as queueing theory predicts.',
-        aVi: '(1) Chế độ tất định: DES cho 19,47p & Qmax 111 so với Fluid 19,57p & 111 (lệch −0,5%); (2) 200 ngày ngẫu nhiên (seed 12): 23,5 ± 1,0p; (3) Kiểm tra dưới tải (−20% cầu): 0,14p ≈ 0 đúng lý thuyết.',
+        qVi: 'Bạn kiểm chứng mã mô phỏng DES bằng 4 bước nào trước khi tin dùng kết quả 200 ngày?',
+        aEn: '(1) Deterministic check (s=3.0m): DES gives W̄ = 19.47m & Qmax = 111 vs Fluid 19.57m & 111 (−0.5%); (2) 200 random days (seed 12): W̄ = 23.5 ± 1.0m (95% CI ≈ ±4%); (3) Low-demand check (−20% volume, s=2.0m): W̄ = 0.14m ≈ 0 as expected; (4) Independent SimPy 4.1.2 re-implementation (Appendix C.3): exact match on 1 day (ΔW̄ = 0.0m, same Qmax) and 50-day mean 24.0m / 0.33m (S0 / S3).',
+        aVi: '(1) Chế độ tất định: DES cho 19,47p & Qmax 111 so với Fluid 19,57p & 111 (lệch −0,5%); (2) 200 ngày ngẫu nhiên (seed 12): 23,5 ± 1,0p (CI ≈ ±4%); (3) Kiểm tra dưới tải (−20% cầu, s=2,0p): 0,14p ≈ 0 đúng lý thuyết; (4) Tự viết lại độc lập bằng SimPy 4.1.2 (Phụ lục C.3): khớp tuyệt đối ΔW̄ = 0,0p trong 1 ngày và 50 ngày cho 24,0p / 0,33p (S0 / S3).',
       },
       {
         tag: 'Why Both PCS & TAS?',
         qEn: 'If S1 (PCS only) already achieves 0.67 min wait today, why add TAS at all?',
         qVi: 'Nếu S1 (chỉ PCS) đã giảm chờ còn 0,67 phút ở hiện tại, tại sao vẫn cần thêm TAS?',
-        aEn: 'At base volume, μ=180/h sits barely above the 172.7/h peak — fragile! At +30% demand, PCS-only wait jumps 12× to 8.2m (Qmax 133), while PCS+TAS stays at 0.58m (Qmax 8). If QR speed reaches only s=2.5m instead of 2.0m, PCS-only rises to 6.3m vs 0.6m with TAS. TAS is capacity insurance.',
-        aVi: 'Năng lực 180 xe/h chỉ nhỉnh hơn đỉnh 172,7 xe/h một chút nên rất mong manh: khi cầu tăng +30%, S1 vọt lên 8,2p (Qmax 133) còn S3 chỉ 0,58p; nếu s chỉ giảm về 2,5p, S1 tăng lên 6,3p còn S3 chỉ 0,6p. TAS chính là lớp bảo hiểm công suất.',
+        aEn: 'At base volume, μ=180/h sits barely above the 172.7/h peak — fragile! At +30% demand (2,041/d), PCS-only wait jumps 12× to 8.2m (Qmax ≈ 94) while PCS+TAS stays at 0.58m (Qmax = 7); at +40% (2,198/d), PCS-only hits 13.9m (Qmax = 133) vs 0.66m (Qmax = 8). If QR speed reaches only s=2.5m instead of 2.0m, PCS-only rises to 6.3m vs 0.6m with TAS. TAS is capacity insurance.',
+        aVi: 'Năng lực 180 xe/h chỉ nhỉnh hơn đỉnh 172,7 xe/h một chút nên rất mong manh: khi cầu tăng +30% (2.041 xe/ngày), S1 vọt lên 8,2p (Qmax ≈ 94) còn S3 chỉ 0,58p (Qmax = 7); ở +40% (2.198 xe/ngày), S1 lên 13,9p (Qmax = 133) so với S3 chỉ 0,66p (Qmax = 8). Nếu s chỉ giảm về 2,5p, S1 tăng lên 6,3p còn S3 chỉ 0,6p. TAS là lớp bảo hiểm công suất.',
       },
       {
         tag: 'Quota Trade-Off ρ*',
@@ -360,8 +365,8 @@ export default function RoadmapQaPage(): React.ReactElement {
         tag: 'Workforce & Social Risk',
         qEn: 'What driver risk did S2 expose, and how is workforce training structured?',
         qVi: 'Kịch bản S2 bộc lộ rủi ro xã hội nào cho tài xế, và kế hoạch đào tạo bố trí ra sao?',
-        aEn: 'S2 (TAS only) pushed 27% of trucks by 3.6h into early-morning/night slots, risking driver fatigue. Combining PCS+TAS cuts shifts to 4% (~1h) and waits >30m from 37% → 0%, plus night-slot caps. Freed clerical time (~17m/box) is redeployed with 8–40h role-based training (Table 34).',
-        aVi: 'S2 đẩy 27% xe lệch 3,6h sang sáng sớm/đêm muộn gây mệt mỏi tài xế. S3 giảm dời lịch xuống 4% (~1h), xóa chờ >30p từ 37% về 0% và đặt trần slot đêm. Nhân sự dôi dư được đào tạo 8–40h để chuyển sang xử lý ngoại lệ & hỗ trợ.',
+        aEn: 'S2 (TAS only) pushed 27% of trucks by 3.6h into early-morning/night slots, risking driver fatigue. Combining PCS+TAS cuts shifts to 4% (~1h) and waits >30m from 37% → 0%, plus night-slot caps. Freed clerical time (~17m/box) is redeployed with 8–40h role-based training (Table 35).',
+        aVi: 'S2 đẩy 27% xe lệch 3,6h sang sáng sớm/đêm muộn gây mệt mỏi tài xế. S3 giảm dời lịch xuống 4% (~1h), xóa chờ >30p từ 37% về 0% và đặt trần slot đêm. Nhân sự dôi dư được đào tạo 8–40h để chuyển sang xử lý ngoại lệ & hỗ trợ (Bảng 35).',
       },
     ],
   };
@@ -408,7 +413,7 @@ export default function RoadmapQaPage(): React.ReactElement {
           { id: 'roadmap', label: t('36-Month Roadmap', 'Lộ trình 36 Tháng') },
           { id: 'governance', label: t('Risks & Governance', 'Rủi ro & Quản trị'), badge: 10 },
           { id: 'viva', label: t('Viva Q&A Drill', 'Luyện Vấn đáp') },
-          { id: 'references', label: t('AI & References', 'Minh bạch AI & Tài liệu'), badge: 45 },
+          { id: 'references', label: t('AI & References', 'Minh bạch AI & Tài liệu'), badge: 50 },
         ]}
       />
 
@@ -571,7 +576,7 @@ export default function RoadmapQaPage(): React.ReactElement {
 
           <CollapsibleSection
             title={t('Full 10-Risk Register Table', 'Xem Đầy đủ Bảng 10 Rủi ro')}
-            badge="Table 32"
+            badge="Table 33"
           >
             <div className="overflow-x-auto pt-1">
               <table className="w-full text-xs text-left border-collapse">
@@ -600,8 +605,8 @@ export default function RoadmapQaPage(): React.ReactElement {
           {/* Clean Collapsible Governance Pillars */}
           <CollapsibleSection
             title={t('Data Privacy (Law 91/2025) & Cybersecurity (Law 116/2025)', 'Bảo vệ Dữ liệu (Luật 91/2025) & An ninh mạng (Luật 116/2025)')}
-            subtitle={t('Edge-only Gate C biometrics, 12-month ID purge, 15% security CAPEX, OWASP tenant_id checks.', 'Ảnh khuôn mặt giữ tại biên cổng, xóa CCCD sau 12 tháng, 15% ngân sách an ninh.')}
-            badge="Table 33"
+            subtitle={t('Edge-only Gate C biometrics, 12-month ID purge, 15% security share (Art. 38(1) SOE / benchmark), OWASP tenant_id checks.', 'Ảnh khuôn mặt giữ tại biên cổng, xóa CCCD sau 12 tháng, 15% vốn an ninh (Điều 38(1) DNNN / chuẩn tham chiếu).')}
+            badge="Table 34"
           >
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1 text-xs text-slate-600">
               <div className="space-y-2">
@@ -630,11 +635,11 @@ export default function RoadmapQaPage(): React.ReactElement {
           <CollapsibleSection
             title={t('Workforce Training, Sustainability & Study Limitations', 'Đào tạo Nhân sự, Bền vững & Giới hạn Nghiên cứu')}
             subtitle={t('8–40h role training, −19,200 t CO₂/yr, 37% → 0% >30m waits, and 5 explicit model limits.', 'Đào tạo 8–40 giờ, giảm 19.200 tấn CO₂/năm, xóa chờ >30p và 5 giới hạn mô hình.')}
-            badge="Tables 34–35"
+            badge="Tables 35–36"
           >
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1 text-xs">
               <div className="space-y-2">
-                <div className="font-semibold text-slate-900">{t('Role-Based Training (Table 34)', 'Kế hoạch Đào tạo (Bảng 34)')}</div>
+                <div className="font-semibold text-slate-900">{t('Role-Based Training (Table 35)', 'Kế hoạch Đào tạo (Bảng 35)')}</div>
                 <div className="space-y-1 text-slate-600">
                   <div className="flex justify-between"><span>{t('Gate clerks (exception & help desk)', 'Nhân viên cổng (ngoại lệ & hỗ trợ)')}</span><strong className="font-mono">16 h</strong></div>
                   <div className="flex justify-between"><span>{t('Forwarder document staff', 'Nhân viên chứng từ Forwarder')}</span><strong className="font-mono">8 h</strong></div>
@@ -675,8 +680,8 @@ export default function RoadmapQaPage(): React.ReactElement {
                   id: 'bao_chau' as MemberTabId,
                   name: 'Lưu Bảo Châu',
                   sid: '23070252',
-                  roleEn: 'Flows, 5-Layer Cloud, KPI 5 CO₂, EDI vs PCS, Laws',
-                  roleVi: 'Luồng tin, Cloud 5 tầng, KPI 5 CO₂, Bảng 29, Luật',
+                  roleEn: 'Flows, 5-Layer Cloud, KPI 5 CO₂, Table 30, Laws',
+                  roleVi: 'Luồng tin, Cloud 5 tầng, KPI 5 CO₂, Bảng 30, Luật',
                 },
                 {
                   id: 'thanh_tuyen' as MemberTabId,
@@ -701,7 +706,7 @@ export default function RoadmapQaPage(): React.ReactElement {
                 >
                   <div className="flex items-center justify-between gap-2">
                     <span className="font-bold text-slate-900 text-sm">{m.name}</span>
-                    <span className="text-xs font-mono text-slate-500">{m.sid}</span>
+                    <span className="text-xs font-mono text-slate-500">{m.sid} · 33⅓%</span>
                   </div>
                   <p className="text-xs text-slate-500 mt-1">{t(m.roleEn, m.roleVi)}</p>
                 </button>
@@ -920,37 +925,52 @@ export default function RoadmapQaPage(): React.ReactElement {
         </div>
       )}
 
-      {/* TAB 4: AI TRANSPARENCY & 45 REFERENCES */}
+      {/* TAB 4: AI TRANSPARENCE (TABLE 37) & 50 UNNUMBERED APA REFERENCES */}
       {activeTab === 'references' && (
         <div className="space-y-5">
           <div className="rounded-xl bg-white border border-slate-200/90 overflow-hidden">
-            <div className="px-5 py-3.5 border-b border-slate-100 text-sm font-bold text-slate-900">
-              {t('AI Transparency Statement (Table 36)', 'Tuyên bố Minh bạch AI (Bảng 36)')}
+            <div className="px-5 py-3.5 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2">
+              <div className="text-sm font-bold text-slate-900">
+                {t('AI Transparence Declaration (Table 37)', 'Tuyên bố Minh bạch AI (Bảng 37)')}
+              </div>
+              <span className="text-[11px] font-mono text-slate-500">
+                {t('Tool declared: Claude (Anthropic)', 'Công cụ khai báo: Claude (Anthropic)')}
+              </span>
             </div>
             <div className="overflow-x-auto">
               <table className="w-full text-xs text-left border-collapse">
                 <thead>
                   <tr className="bg-slate-50 text-slate-600 border-b border-slate-200">
-                    <th className="py-2.5 px-4">{t('Task', 'Hạng mục')}</th>
-                    <th className="py-2.5 px-4">{t('AI & Tools Used', 'Sử dụng AI & Công cụ')}</th>
-                    <th className="py-2.5 px-4">{t('Human Verification', 'Kiểm chứng của Nhóm')}</th>
+                    <th className="py-2.5 px-4 w-36">{t('Task', 'Hạng mục')}</th>
+                    <th className="py-2.5 px-4">{t('How AI Was Used', 'Cách Sử dụng AI')}</th>
+                    <th className="py-2.5 px-4">{t('Checks Carried Out & Result', 'Kiểm chứng Đã Thực hiện & Kết quả')}</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100 text-slate-600">
                   <tr>
-                    <td className="py-2.5 px-4 font-medium text-slate-900">{t('Drafting & editing', 'Soạn thảo')}</td>
-                    <td className="py-2.5 px-4">{t('Drafted English structure from report & lecture slides', 'Hỗ trợ diễn đạt Tiếng Anh từ báo cáo & bài giảng')}</td>
-                    <td className="py-2.5 px-4">{t('Members edited wording & checked every claim', 'Thành viên biên tập & đối chiếu từng nhận định')}</td>
+                    <td className="py-2.5 px-4 font-medium text-slate-900 align-top">{t('Drafting & editing', 'Soạn thảo & biên tập')}</td>
+                    <td className="py-2.5 px-4 align-top">{t('Claude (Anthropic) drafted English text of Sections 1–5 and appendices from the mid-term report, lecture slides, and cited sources, and edited layout.', 'Claude (Anthropic) soạn thảo văn bản Tiếng Anh Phần 1–5 và phụ lục từ báo cáo giữa kỳ, bài giảng và nguồn trích dẫn, đồng thời biên tập trình bày.')}</td>
+                    <td className="py-2.5 px-4 align-top">{t('Full draft review on 3 Dec 2026 fixed: unsigned Table 2 (now 33⅓%), numbered → APA author–date citations, untrue DOI/URL claim, NotPetya slide citation, and overly broad 15% cybersecurity reading.', 'Rà soát toàn văn ngày 03/12/2026 đã sửa: Bảng 2 có cột ký tên & tỷ lệ 33⅓%, đổi trích dẫn sang APA author–date không đánh số, sửa tuyên bố DOI/URL, dẫn báo cáo Maersk thay slide, và hiệu đính phạm vi 15% Điều 38(1).')}</td>
                   </tr>
                   <tr>
-                    <td className="py-2.5 px-4 font-medium text-slate-900">{t('Source search', 'Tìm nguồn')}</td>
-                    <td className="py-2.5 px-4">{t('Located public papers, Viet Nam laws & news URLs', 'Tìm bài báo, văn bản luật & nguồn công khai')}</td>
-                    <td className="py-2.5 px-4">{t('Opened and verified all 45 cited references', 'Mở kiểm chứng trực tiếp trọn bộ 45 tài liệu')}</td>
+                    <td className="py-2.5 px-4 font-medium text-slate-900 align-top">{t('Sources & citations', 'Nguồn & trích dẫn')}</td>
+                    <td className="py-2.5 px-4 align-top">{t('Claude searched public sources on the web and formatted the 50 unnumbered APA entries.', 'Claude tìm nguồn công khai trên web và định dạng 50 mục tham khảo chuẩn APA không đánh số.')}</td>
+                    <td className="py-2.5 px-4 align-top">{t('6 flagged facts re-opened at primary sources on 3 Dec 2026 (DCSA 15 Feb 2023, IMO MSW 1 Jan 2024, AWS Hanoi 19 Jun 2026, Maersk Q2 2017, DP World dates, Art. 38(1) scope). Lecture slides & Pagano & Liotine (2020) have no DOI/URL.', 'Mở kiểm chứng lại 6 sự kiện gắn cờ tại nguồn gốc ngày 03/12/2026 (DCSA 15/02/2023, IMO MSW 01/01/2024, AWS Hà Nội 19/06/2026, Maersk Q2/2017, mốc DP World, phạm vi Điều 38(1)). Slide bài giảng và Pagano & Liotine (2020) không có DOI/URL.')}</td>
                   </tr>
                   <tr>
-                    <td className="py-2.5 px-4 font-medium text-slate-900">{t('Models & code', 'Mô hình & mã')}</td>
-                    <td className="py-2.5 px-4">{t('Python DES (gate_model.py, seed 12) & Excel formulas', 'Mã mô phỏng Python (seed 12) & công thức Excel')}</td>
-                    <td className="py-2.5 px-4">{t('Re-ran scripts & checked deterministic match (−0.5%)', 'Chạy lại độc lập & kiểm chứng khớp −0,5%')}</td>
+                    <td className="py-2.5 px-4 font-medium text-slate-900 align-top">{t('Models & code', 'Mô hình & mã nguồn')}</td>
+                    <td className="py-2.5 px-4 align-top">{t('Claude wrote gate_model.py, run_all.py, charts.py (Appendices B–C) and Excel workbook formulas.', 'Claude viết gate_model.py, run_all.py, charts.py (Phụ lục B–C) và công thức bảng tính Excel.')}</td>
+                    <td className="py-2.5 px-4 align-top">{t('Re-run on 2 Dec 2026 reproduced results.json & Excel exactly. Group independently re-implemented the gate in SimPy 4.1.2 (Table 21): ΔW̄ = 0.0 min on 1 day and 24.0 / 0.33 min over 50 days.', 'Chạy lại ngày 02/12/2026 tái lập chính xác results.json & Excel. Nhóm tự lập trình lại độc lập bằng SimPy 4.1.2 (Bảng 21): khớp ΔW̄ = 0,0p trên 1 ngày và 24,0 / 0,33p trên 50 ngày.')}</td>
+                  </tr>
+                  <tr>
+                    <td className="py-2.5 px-4 font-medium text-slate-900 align-top">{t('Diagrams & charts', 'Sơ đồ & biểu đồ')}</td>
+                    <td className="py-2.5 px-4 align-top">{t('Claude drew Figures 3–14 with Python (matplotlib); Figures 1–2 reused from the mid-term report.', 'Claude vẽ Hình 3–14 bằng Python (matplotlib); Hình 1–2 dùng lại từ báo cáo giữa kỳ.')}</td>
+                    <td className="py-2.5 px-4 align-top">{t('Delivered scripts were re-run on 2 Dec 2026 and reproduced all report figures cleanly.', 'Chạy lại mã nguồn bàn giao ngày 02/12/2026 tái lập đầy đủ toàn bộ biểu đồ trong báo cáo.')}</td>
+                  </tr>
+                  <tr>
+                    <td className="py-2.5 px-4 font-medium text-slate-900 align-top">{t('Assumptions', 'Giả định mô hình')}</td>
+                    <td className="py-2.5 px-4 align-top">{t('Claude proposed values for parameters that could not be measured; each is labelled as an assumption with its basis.', 'Claude đề xuất giá trị cho các tham số chưa thể đo thực địa; mọi giả định đều gắn nhãn kèm cơ sở.')}</td>
+                    <td className="py-2.5 px-4 align-top">{t('Varied across the sensitivity analysis (Table 26) and editable in the workbook; none measured on-site yet (Phase 0 baseline study).', 'Đã kiểm tra biến thiên trong phân tích độ nhạy (Bảng 26) và cho phép sửa trên Excel; chưa đo trực tiếp tại cảng (triển khai ở Pha 0).')}</td>
                   </tr>
                 </tbody>
               </table>
@@ -959,27 +979,38 @@ export default function RoadmapQaPage(): React.ReactElement {
 
           <div className="rounded-xl bg-white border border-slate-200/90 p-5 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <h3 className="text-sm font-bold text-slate-900">
-                {t(`References (${filteredRefs.length} of 45)`, `Tài liệu Tham khảo (${filteredRefs.length}/45)`)}
-              </h3>
+              <div>
+                <h3 className="text-sm font-bold text-slate-900">
+                  {t(`References — Unnumbered APA (${filteredRefs.length} of 50)`, `Tài liệu Tham khảo chuẩn APA (${filteredRefs.length}/50)`)}
+                </h3>
+                <p className="text-xs text-slate-500 mt-0.5">
+                  {t(
+                    'Alphabetical APA author–date list (unnumbered per Table 4 mid-term feedback response).',
+                    'Danh mục APA author–date xếp theo bảng chữ cái, không đánh số (theo Bảng 4 phản hồi góp ý giữa kỳ).'
+                  )}
+                </p>
+              </div>
               <div className="relative w-full sm:w-64">
                 <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-2.5" />
                 <input
                   type="text"
                   value={refQuery}
                   onChange={(e) => setRefQuery(e.target.value)}
-                  placeholder={t('Filter by author, law, [12]...', 'Tìm tác giả, luật, số [12]...')}
+                  placeholder={t('Filter by author, year, law...', 'Tìm tác giả, năm, luật...')}
                   className="w-full pl-8 pr-3 py-1.5 rounded-lg border border-slate-200 text-xs focus:outline-none focus:border-sky-500"
                 />
               </div>
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-2 text-xs max-h-96 overflow-y-auto pr-1">
-              {filteredRefs.map((r) => (
-                <div key={r.num} className="text-slate-600 leading-relaxed">
-                  <span className="font-mono font-bold text-sky-700">[{r.num}]</span> {r.text}
-                </div>
+            <ul className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-2.5 text-xs max-h-96 overflow-y-auto pr-1">
+              {filteredRefs.map((entry) => (
+                <li
+                  key={entry}
+                  className="text-slate-600 leading-relaxed pl-3 -indent-3 border-l-2 border-slate-200 break-words"
+                >
+                  {entry}
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
         </div>
       )}

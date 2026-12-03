@@ -27,7 +27,7 @@ import {
   SAMPLE_EDIFACT_MESSAGES,
 } from '../worker/edifactParser';
 
-describe('Official Final Report Fluid Queue Verification (Eqs. 2–4 & Table 20)', () => {
+describe('Official Final Report Fluid Queue Verification (Eqs. 2–4 & Table 21)', () => {
   it('reproduces Fluid_Queue sheet exactly for As-Is (s = 3.0) and PCS Pass (s = 2.0)', () => {
     const fluidAsIs = evaluateGateAndKpis(AS_IS_PARAMS, AS_IS_SLOT_SHARES);
 
@@ -53,7 +53,7 @@ describe('Official Final Report Fluid Queue Verification (Eqs. 2–4 & Table 20)
     expect(fluidPcs.kpi3_ftr).toBeCloseTo(98.3, 4);
     expect(fluidPcs.kpi4_cadmin).toBeCloseTo(8710.24, 1);
 
-    // Table 20: Deterministic DES check within 0.5% of Fluid
+    // Table 21: Deterministic DES check within 0.5% of Fluid
     expect(FINAL_SENSITIVITY_TABLES.verification.desDeterministicWBarAsIs).toBeCloseTo(
       19.4679,
       4
@@ -66,7 +66,7 @@ describe('Official Final Report Fluid Queue Verification (Eqs. 2–4 & Table 20)
 });
 
 describe('Official Final Report 200-Day DES Scenarios S0–S3 & Equations (8)–(13)', () => {
-  it('matches DES_Results and KPIs sheets 1:1 across S0, S1, S2, and S3 (Tables 19, 21–24)', () => {
+  it('matches DES_Results and KPIs sheets 1:1 across S0, S1, S2, and S3 (Tables 20, 22–25)', () => {
     const { S0, S1, S2, S3 } = FINAL_REPORT_SCENARIOS;
 
     // S0 As-is
@@ -110,7 +110,7 @@ describe('Official Final Report 200-Day DES Scenarios S0–S3 & Equations (8)–
     expect(Math.round(S3.cadmin)).toBe(8710);
     expect(S3.eidle).toBeCloseTo(1.704857, 5);
 
-    // Percentage changes S0 -> S3 (Table 24)
+    // Percentage changes S0 -> S3 (Table 25)
     expect((S3.ttt / S0.ttt - 1) * 100).toBeCloseTo(-41.32, 1);
     expect((S3.qmax / S0.qmax - 1) * 100).toBeCloseTo(-96.25, 1);
     expect(S3.ftr - S0.ftr).toBeCloseTo(6.3, 4);
@@ -118,7 +118,7 @@ describe('Official Final Report 200-Day DES Scenarios S0–S3 & Equations (8)–
     expect((S3.eidle / S0.eidle - 1) * 100).toBeCloseTo(-65.3, 1);
   });
 
-  it('computes Weighted KPI 3 & KPI 4 Equations (10)–(12) and Table 22 / Table 25 sensitivities', () => {
+  it('computes Weighted KPI 3 & KPI 4 Equations (10)–(12) and Table 23 / Table 26 sensitivities', () => {
     const asIs = computeWeightedKpi3And4({ phi: 0 });
     expect(asIs.ftrPercent).toBeCloseTo(92.0, 5);
     expect(asIs.clericalMinutes).toBeCloseTo(23.6, 5);
@@ -138,7 +138,7 @@ describe('Official Final Report 200-Day DES Scenarios S0–S3 & Equations (8)–
     expect(toBe.cadminWithoutFeeVnd).toBeCloseTo(6066.67, 2);
     expect(toBe.cadminVnd).toBeCloseTo(8710.2415, 3);
 
-    // Table 25 sensitivity checks: phi = 75% / 95%, ev = 3%, Portbase €0.40 fee
+    // Table 26 sensitivity checks: phi = 75% / 95%, ev = 3%, Portbase €0.40 fee
     const phi75 = computeWeightedKpi3And4({ phi: 0.75 });
     expect(Number(phi75.ftrPercent.toFixed(1))).toBe(97.3);
     expect(Math.round(phi75.cadminVnd)).toBe(10870);
@@ -157,13 +157,13 @@ describe('Official Final Report 200-Day DES Scenarios S0–S3 & Equations (8)–
     expect(Math.round(portbase.cadminVnd)).toBe(16568);
   });
 
-  it('reproduces 10-Year Cost–Benefit Model Equations (14)–(16) and Tables 26–29 exactly', () => {
+  it('reproduces 10-Year Cost–Benefit Model Equations (14)–(16) and Tables 27–30 exactly', () => {
     const cba = evaluateFinalCba();
 
     expect(cba.visitsPerYearV).toBe(5986000);
     expect(cba.crf).toBeCloseTo(0.16274539, 6);
 
-    // Table 26: Low / Base / High CAPEX, OPEX, Annualised Cost, Cost-Recovery Fee f_p
+    // Table 27: Low / Base / High CAPEX, OPEX, Annualised Cost, Cost-Recovery Fee f_p
     expect(cba.costs.low.capexBn).toBeCloseTo(14.623529, 5);
     expect(cba.costs.base.capexBn).toBeCloseTo(32.470588, 5);
     expect(cba.costs.high.capexBn).toBeCloseTo(102.164706, 5);
@@ -181,7 +181,7 @@ describe('Official Final Report 200-Day DES Scenarios S0–S3 & Equations (8)–
     expect(cba.costs.high.feePerPcsTxVnd).toBeCloseTo(8014.411, 2);
     expect(cba.portbaseFeeVnd).toBeCloseTo(11667.84, 2);
 
-    // Table 27: Base benefits per visit & per year
+    // Table 28: Base benefits per visit & per year
     expect(cba.cases.base.driverBenefitPerVisitVnd).toBeCloseTo(48407.85, 2);
     expect(cba.cases.base.dieselBenefitPerVisitVnd).toBeCloseTo(32100.02, 2);
     expect(cba.cases.base.clericalBenefitPerVisitVnd).toBeCloseTo(15600.0, 2);
@@ -189,7 +189,7 @@ describe('Official Final Report 200-Day DES Scenarios S0–S3 & Equations (8)–
     expect(cba.cases.base.annualBenefitFullBn).toBeCloseTo(575.3017, 3);
     expect(cba.truckerBenefitShare).toBeCloseTo(0.83768, 4);
 
-    // Table 28: 10-Year NPV, BCR, PV Benefits/Costs, and Discounted Payback
+    // Table 29: 10-Year NPV, BCR, PV Benefits/Costs, and Discounted Payback
     expect(cba.cases.pessimistic.npvBn).toBeCloseTo(919.6366, 3);
     expect(cba.cases.base.npvBn).toBeCloseTo(2929.0078, 3);
     expect(cba.cases.optimistic.npvBn).toBeCloseTo(3657.7424, 3);
@@ -203,7 +203,7 @@ describe('Official Final Report 200-Day DES Scenarios S0–S3 & Equations (8)–
     expect(cba.cases.optimistic.paybackYear).toBe(1);
     expect(cba.years).toHaveLength(11);
 
-    // Eq. (16) Break-even, CO2 savings, and Table 29 document cost comparison
+    // Eq. (16) Break-even, CO2 savings, and Table 30 document cost comparison
     expect(cba.breakEvenIdleMinPerVisit).toBeCloseTo(0.7801, 3);
     expect(cba.breakEvenClericalVndPerContainer).toBeCloseTo(2643.5748, 3);
     expect(cba.breakEvenClericalMinPerContainer).toBeCloseTo(3.1723, 3);
@@ -213,7 +213,7 @@ describe('Official Final Report 200-Day DES Scenarios S0–S3 & Equations (8)–
     expect(cba.annualDocCostEdiBnVnd).toBeCloseTo(129.6967, 3);
     expect(cba.annualDocCostToBeInclPlatformBnVnd).toBeCloseTo(52.1395, 3);
 
-    // Appendix A Table 37: 11 work packages summing to 300 person-months
+    // Appendix A Table 38: 11 work packages summing to 300 person-months
     const totalPm = FINAL_SENSITIVITY_TABLES.workPackages.reduce(
       (sum, wp) => sum + wp.personMonths,
       0

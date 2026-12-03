@@ -239,7 +239,7 @@ const RECOVERY_TARGETS = [
 
 const INTEGRATION_POINTS = [
   { sys: 'TOS TOPX / TOPOVN (SNP)', ifaceEn: 'Adaptor with message queue (slots/ETAs ↔ gate events)', ifaceVi: 'Adaptor qua hàng đợi tin nhắn (slot/ETA ↔ sự kiện cổng)', risk: 'R5' },
-  { sys: 'ePort / e-DO (SNP)', ifaceEn: 'Single Sign-On (SSO); staged migration keeping history', ifaceVi: 'Đăng nhập một lần (SSO); chuyển đổi từng bước giữ lịch sử', risk: 'Low' },
+  { sys: 'ePort / e-DO (SNP)', ifaceEn: 'Single Sign-On (SSO); staged migration keeping history', ifaceVi: 'Đăng nhập một lần (SSO); chuyển đổi từng bước giữ lịch sử', risk: 'User confusion' },
   { sys: 'Gate C OCR & Booths', ifaceEn: 'QR readers + 4h offline edge cache; face images stay at edge', ifaceVi: 'Đầu đọc QR + Edge Cache 4h; ảnh khuôn mặt giữ tại biên', risk: 'R6, R7' },
   { sys: 'Shipping-Line Systems', ifaceEn: 'UN/EDIFACT or REST mapped once per line (15 lines)', ifaceVi: 'Ánh xạ UN/EDIFACT hoặc REST 1 lần mỗi hãng (15 hãng)', risk: 'R2' },
   { sys: 'Forwarder ERP / Excel', ifaceEn: 'REST API for large firms; free Vietnamese web forms for SMEs', ifaceVi: 'REST API cho DN lớn; biểu mẫu Web miễn phí cho DN nhỏ', risk: 'R1' },
@@ -308,8 +308,8 @@ const MIDTERM_UPDATES = [
   {
     titleEn: '5-Layer Hybrid Cloud & Full CBA',
     titleVi: 'Kiến trúc 5 Tầng & CBA 10 Năm',
-    bodyEn: 'Expanded into Viet Nam-hosted 5-layer SaaS + 2nd-site DR + 4h edge cache, 10-year bottom-up CBA (300 PM), 36-month roadmap, 10 risks, and 45 APA references.',
-    bodyVi: 'Mở rộng thành kiến trúc Cloud 5 tầng đặt tại VN + trạm DR + đệm cổng 4h, mô hình CBA 10 năm (300 PM), lộ trình 36 tháng, 10 rủi ro và 45 nguồn APA.',
+    bodyEn: 'Expanded into Viet Nam-hosted 5-layer SaaS + 2nd-site DR + 4h edge cache, 10-year bottom-up CBA (300 PM), 36-month roadmap, 10 risks, SimPy 4.1.2 verification, Table 4 mid-term response, and 50 unnumbered APA references.',
+    bodyVi: 'Mở rộng thành kiến trúc Cloud 5 tầng đặt tại VN + trạm DR + đệm cổng 4h, mô hình CBA 10 năm (300 PM), lộ trình 36 tháng, 10 rủi ro, kiểm chứng SimPy 4.1.2, Bảng 4 phản hồi giữa kỳ và 50 nguồn APA không đánh số.',
   },
 ];
 
@@ -544,8 +544,8 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({ onNavigate }) => {
               </div>
               <p className="text-xs text-slate-500">
                 {t(
-                  '10-year Base NPV 2,929 bn VND (BCR 31.1×, Year 1 payback). Even in the Pessimistic case, BCR stays 4.5×.',
-                  'NPV Cơ sở 10 năm đạt 2.929 tỷ VNĐ (BCR 31,1×, hoàn vốn Năm 1). Ngay cả kịch bản Bi quan, BCR vẫn đạt 4,5×.'
+                  '10-year Base NPV 2,929 bn VND (rounded ≈ 2,930 bn & BCR ~30× in Table 29; exact BCR 31.1×, Year 1 payback). Even in the Pessimistic case, BCR stays 4.5×.',
+                  'NPV Cơ sở 10 năm đạt 2.929 tỷ VNĐ (Báo cáo Bảng 29 làm tròn bậc độ lớn ≈ 2.930 tỷ, BCR ~30×; tính chính xác 31,1×, hoàn vốn Năm 1). Kịch bản Bi quan vẫn đạt BCR 4,5×.'
                 )}
               </p>
             </div>
@@ -635,8 +635,8 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({ onNavigate }) => {
                   </h3>
                 </div>
                 <a
-                  href="/diagrams/catlai_4layer_architecture.drawio"
-                  download="catlai_4layer_architecture.drawio"
+                  href="/diagrams/catlai_5layer_architecture.drawio"
+                  download="catlai_5layer_architecture.drawio"
                   className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-medium transition"
                 >
                   <Download className="w-3.5 h-3.5" />
@@ -693,8 +693,8 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({ onNavigate }) => {
           {/* Collapsible Deep Tables */}
           <CollapsibleSection
             title={t('Recovery Targets by Service (RTO / RPO)', 'Mục tiêu Khôi phục Dịch vụ (RTO / RPO)')}
-            subtitle={t('Table 14 — From ≤ 5 min at the gate to ≤ 24 h for billing.', 'Bảng 14 — Từ ≤ 5 phút tại cổng đến ≤ 24 giờ cho đối soát.')}
-            badge="Table 14"
+            subtitle={t('Table 15 — From ≤ 5 min at the gate to ≤ 24 h for billing.', 'Bảng 15 — Từ ≤ 5 phút tại cổng đến ≤ 24 giờ cho đối soát.')}
+            badge="Table 15"
           >
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs sm:text-sm border-collapse">
@@ -731,7 +731,7 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({ onNavigate }) => {
           <CollapsibleSection
             title={t('8 Integration Points with Existing Systems', '8 Điểm Tích hợp với Hệ thống Hiện hữu')}
             subtitle={t('Connects existing Cat Lai systems rather than replacing them.', 'Kết nối các hệ thống sẵn có tại Cát Lái thay vì đập bỏ xây mới.')}
-            badge="Table 18"
+            badge="Table 19"
           >
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs sm:text-sm border-collapse">
@@ -999,7 +999,7 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({ onNavigate }) => {
           <CollapsibleSection
             title={t('5 Port Community Stakeholders & Goals', '5 Nhóm Tác nhân Cộng đồng Cảng')}
             subtitle={t('Current systems, conflicting goals, and how each benefits from Cloud PCS + TAS.', 'Hệ thống hiện tại, mâu thuẫn lợi ích và hiệu quả nhận được.')}
-            badge="Table 4"
+            badge="Table 5"
           >
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs sm:text-sm border-collapse">
@@ -1062,8 +1062,8 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({ onNavigate }) => {
                 <span>{t('Final Excel Model (.xlsx)', 'Bảng tính Cuối kỳ (.xlsx)')}</span>
               </a>
               <a
-                href="/diagrams/catlai_4layer_architecture.drawio"
-                download="catlai_4layer_architecture.drawio"
+                href="/diagrams/catlai_5layer_architecture.drawio"
+                download="catlai_5layer_architecture.drawio"
                 className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 text-xs font-medium transition"
               >
                 <Download className="w-3.5 h-3.5 text-sky-600" />

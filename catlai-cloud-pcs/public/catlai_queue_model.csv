@@ -2,26 +2,26 @@
 "Authors: Tran Ha Anh (23070526), Luu Bao Chau (23070252), Tong Thi Thanh Tuyen (23070002)"
 "Simulation: 200 days per scenario, seed=12 (gate_model.py Eqs. 2–16 + SimPy 4.1.2 verified)"
 
-"SECTION 1: FIVE KPIs & DES OUTPUTS BY SCENARIO (TABLES 19, 21–24, 200 DAYS, SEED=12)"
+"SECTION 1: FIVE KPIs & DES OUTPUTS BY SCENARIO (TABLES 20, 22–25, 200 DAYS, SEED=12)"
 Metric / KPI,Equation,Unit,Owner,S0 As-is,S1 PCS only,S2 TAS only,S3 To-be (PCS + TAS),Change (S0 -> S3)
-Service time s (CV),Table 19,min,Tuyen,3.0 (0.5),2.0 (0.3),3.0 (0.5),2.0 (0.3),-33.3%
+Service time s (CV),Table 20,min,Tuyen,3.0 (0.5),2.0 (0.3),3.0 (0.5),2.0 (0.3),-33.3%
 Gate capacity mu,Eq. (2),trucks/h,Tuyen,120,180,120,180,+50.0%
 Slot quota q_t (rho*=0.85),Eq. (6),trucks/h,Tuyen,None,None,102,153,153/h cap
 Mean gate-in wait W_bar,Eq. (5),min,Tuyen,23.4776,0.6691,1.1516,0.3124,-98.7%
-95% CI half-width,Table 21,min,Tuyen,0.9832,0.0471,0.0402,0.0118,—
+95% CI half-width,Table 22,min,Tuyen,0.9832,0.0471,0.0402,0.0118,—
 KPI 1: Truck turnaround time (TTT),Eq. (8),min,Tuyen,58.48,34.67,36.15,34.31,-41.3%
 KPI 2: Maximum gate queue (Qmax),Eq. (9),trucks,Tuyen,120.975,10.97,8.99,4.535,-96.3%
-Qmax 95th-percentile day,Table 21,trucks,Tuyen,158,24,16,10,-93.7%
+Qmax 95th-percentile day,Table 22,trucks,Tuyen,158,24,16,10,-93.7%
 Share waiting > 30 min,Section 4.2,share,Tuyen,0.3704,0.0,0.0,0.0,-37.0 pts
 Trucks moved from preferred slot,Eq. (6),share,Tuyen,0.0,0.0,0.2728,0.0388,3.88% moved
-Pass share phi,Table 22,share,Ha Anh,0.0,0.9,0.0,0.9,90% digital pass
+Pass share phi,Table 23,share,Ha Anh,0.0,0.9,0.0,0.9,90% digital pass
 KPI 3: First-time-right rate (FTR),Eq. (10–11),%,Ha Anh,92.0,98.3,92.0,98.3,+6.3 points
-Clerical time per container,Table 22,min,Ha Anh,23.6,7.04,23.6,7.04,-70.2%
+Clerical time per container,Table 23,min,Ha Anh,23.6,7.04,23.6,7.04,-70.2%
 Platform fee (phi * f_p),Eq. (16),VND,Ha Anh,0.0,2643.57,0.0,2643.57,"f_p = 2,937 VND"
 KPI 4: Administrative cost (Cadmin),Eq. (12),VND,Ha Anh,21666.67,8710.24,21666.67,8710.24,-59.8%
 Stationary idle time T_idle,Eq. (13),min,Chau,35.48,12.67,13.15,12.31,-65.3%
 KPI 5: Idling CO2 per visit (Eidle),Eq. (13),kg CO2,Chau,4.91,1.75,1.82,1.7,-65.3%
-Cluster idling CO2 per day,Table 23,t CO2/day,Chau,7.71,2.75,2.86,2.68,"19,200 t/yr saved at Cat Lai"
+Cluster idling CO2 per day,Table 24,t CO2/day,Chau,7.71,2.75,2.86,2.68,"19,200 t/yr saved at Cat Lai"
 
 SECTION 2: 16-SLOT FLUID QUEUE (s=3.0m vs s=2.0m) & DES S0–S3 TRAJECTORIES (06:00–22:00)
 Slot #,Time Window,p_t (%),As-Is A_t,Fluid s=3.0 rho_t,Fluid s=3.0 Q_t,Fluid s=3.0 Q_bar_t,Fluid s=3.0 w_t (min),Fluid s=2.0 rho_t (mu=180),Fluid s=2.0 Q_t,Fluid s=2.0 w_t (min),DES S0 End Queue,DES S1 End Queue,"DES S2 Arrivals (q=102, c=85%)",DES S2 End Queue,"DES S3 Arrivals (q=153, c=85%)",DES S3 End Queue

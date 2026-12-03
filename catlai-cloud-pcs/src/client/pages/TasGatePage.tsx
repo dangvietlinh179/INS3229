@@ -972,7 +972,7 @@ export const TasGatePage: React.FC<TasGatePageProps> = ({
           <CollapsibleSection
             title={t('TAS Slot & Quota Rules', 'Quy tắc Đặt lịch & Hạn ngạch TAS')}
             subtitle={t('Quota qt = 153/h (85% of 180/h), 0 VND booking fee, T−4h hold release, mandatory lanes.', 'Hạn ngạch 153 xe/giờ, miễn phí đặt lịch, nhả giữ chỗ trước T−4h, làn ưu tiên.')}
-            badge="Table 10 & 17"
+            badge="Table 11 & 18"
           >
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs pt-1">
               {[

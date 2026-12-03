@@ -50,7 +50,7 @@
         <mxCell id="layer_5_data" value="&lt;b&gt;5. Data&lt;/b&gt;&lt;br/&gt;Multi-tenant database (every record carries a tenant ID; separate keys for personal data) · event store · encrypted documents · immutable backups" style="rounded=1;whiteSpace=wrap;html=1;arcSize=6;fillColor=#EFF6FF;strokeColor=#2563EB;strokeWidth=1.8;fontColor=#0F172A;fontFamily=Helvetica;fontSize=11;align=left;verticalAlign=top;spacing=10;" vertex="1" parent="1">
           <mxGeometry x="70" y="720" width="1060" height="74" as="geometry" />
         </mxCell>
-        <mxCell id="runs_on_frame" value="&lt;b&gt;Runs on (Table 14 Recovery Targets)&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=6;fillColor=#FFFFFF;strokeColor=#475569;strokeWidth=1.5;fontColor=#0F172A;fontFamily=Helvetica;fontSize=11;align=left;verticalAlign=top;spacing=10;" vertex="1" parent="1">
+        <mxCell id="runs_on_frame" value="&lt;b&gt;Runs on (Table 15 Recovery Targets)&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=6;fillColor=#FFFFFF;strokeColor=#475569;strokeWidth=1.5;fontColor=#0F172A;fontFamily=Helvetica;fontSize=11;align=left;verticalAlign=top;spacing=10;" vertex="1" parent="1">
           <mxGeometry x="1160" y="290" width="370" height="504" as="geometry" />
         </mxCell>
         <mxCell id="zone_a" value="&lt;b&gt;Zone A — Active&lt;/b&gt;&lt;br/&gt;Gate validation &amp;amp; pass list: Active/Active&lt;br/&gt;&lt;b&gt;RTO ≤ 5 min · RPO ≈ 0&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#ECFDF5;strokeColor=#059669;strokeWidth=1.8;fontColor=#064E3B;fontFamily=Helvetica;fontSize=11;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">

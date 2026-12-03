@@ -241,7 +241,7 @@ describe('Cat Lai Cloud PCS & TAS Worker REST API + Durable Object (Phase 2 Fina
     expect(body.slots).toHaveLength(16);
     expect(body.cloudArchitecture).toHaveLength(5);
 
-    // Every slot uses Final Report Table 10 & Table 17 quota qt = floor(0.85 * 180) = 153
+    // Every slot uses Final Report Table 11 & Table 18 quota qt = floor(0.85 * 180) = 153
     expect(body.slots.every((s) => s.quota === 153)).toBe(true);
     // Peak slot 4 (10:00–11:00) is seeded at 153/153 FULL
     expect(body.slots[4].totalReserved).toBe(153);

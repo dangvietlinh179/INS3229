@@ -236,10 +236,10 @@ export default function EvaluationPage(): React.ReactElement {
     {
       titleEn: 'Cybersecurity Law 2025 & Threats',
       titleVi: 'Luật An ninh mạng 2025',
-      factEn: 'Law 116/2025 mandates 15% security share; DP World outage halted gates 3 days.',
-      factVi: 'Luật 116/2025 quy định 15% vốn an ninh; sự cố DP World đóng cổng 3 ngày.',
-      impactEn: '15% security budget, immutable backups & 4h offline gate cache.',
-      impactVi: '15% ngân sách bảo mật, sao lưu bất biến & bộ đệm cổng 4h.',
+      factEn: 'Law 116/2025 Art. 38(1) requires ≥ 15% security share for SOEs (SNP); DP World outage halted gates 3 days.',
+      factVi: 'Luật 116/2025 Điều 38(1) yêu cầu ≥ 15% vốn an ninh cho DNNN (SNP); sự cố DP World đóng cổng 3 ngày.',
+      impactEn: '15% security budget (prudent benchmark even if private-led), immutable backups & 4h offline gate cache.',
+      impactVi: '15% ngân sách bảo mật (giữ làm chuẩn thận trọng kể cả tư nhân vận hành), sao lưu bất biến & đệm cổng 4h.',
     },
     {
       titleEn: 'HCMC Port Restructuring (2028)',
@@ -299,7 +299,10 @@ export default function EvaluationPage(): React.ReactElement {
           label={t('Base Case NPV (10 Yr)', 'NPV Cơ sở (10 Năm)')}
           value={fmtBn(cba.cases.base.npvBn, 0)}
           delta={`BCR ${cba.cases.base.bcr.toFixed(1)}×`}
-          detail={t(`Payback: Year ${cba.cases.base.paybackYear ?? 1}`, `Hoàn vốn: Năm ${cba.cases.base.paybackYear ?? 1}`)}
+          detail={t(
+            `Year ${cba.cases.base.paybackYear ?? 1} payback · Table 29: ≈ 2,930 bn, ~30×`,
+            `Hoàn vốn Năm ${cba.cases.base.paybackYear ?? 1} · Bảng 29: ≈ 2.930 tỷ, ~30×`
+          )}
           highlight
         />
         <KpiStatCard
@@ -552,8 +555,8 @@ export default function EvaluationPage(): React.ReactElement {
           {/* Collapsible Cost Breakdown & Work Packages */}
           <CollapsibleSection
             title={t('Bottom-Up Cost Estimate & 11 Work Packages (300 PM)', 'Dự toán Chi phí Từ Dưới Lên & 11 Gói Công việc (300 PM)')}
-            subtitle={t('Base CAPEX 32.5 bn VND · OPEX 10.5 bn VND/yr · Includes 15% cybersecurity mandate.', 'CAPEX cơ sở 32,5 tỷ ₫ · OPEX 10,5 tỷ ₫/năm · Đã gồm 15% chi phí an ninh mạng.')}
-            badge="Table 26"
+            subtitle={t('Base CAPEX 32.5 bn VND · OPEX 10.5 bn VND/yr · Includes 15% cybersecurity share (Art. 38(1) SOE / benchmark).', 'CAPEX cơ sở 32,5 tỷ ₫ · OPEX 10,5 tỷ ₫/năm · Đã gồm 15% vốn an ninh mạng (Điều 38(1) DNNN / chuẩn tham chiếu).')}
+            badge="Table 27"
           >
             <div className="space-y-4 pt-1">
               <div className="overflow-x-auto">
@@ -586,7 +589,7 @@ export default function EvaluationPage(): React.ReactElement {
                       <td className="py-2 px-3">{cba.costs.high.gateEquipmentBn.toFixed(1)}</td>
                     </tr>
                     <tr>
-                      <td className="py-2 px-3 text-left font-sans text-slate-700">{t('Cybersecurity (15% Law 116/2025)', 'An ninh mạng (15% Luật 116/2025)')}</td>
+                      <td className="py-2 px-3 text-left font-sans text-slate-700">{t('Cybersecurity (15% Art. 38(1), Law 116/2025)', 'An ninh mạng (15% Điều 38(1), Luật 116/2025)')}</td>
                       <td className="py-2 px-3">{cba.costs.low.cybersecurityBn.toFixed(1)}</td>
                       <td className="py-2 px-3 bg-emerald-50/30 font-semibold">{cba.costs.base.cybersecurityBn.toFixed(1)}</td>
                       <td className="py-2 px-3">{cba.costs.high.cybersecurityBn.toFixed(1)}</td>
@@ -681,7 +684,7 @@ export default function EvaluationPage(): React.ReactElement {
           <div className="px-5 py-4 border-b border-slate-100 flex flex-wrap items-center justify-between gap-3">
             <div>
               <h3 className="text-sm font-bold text-slate-900">
-                {t('Cloud PCS + TAS vs. Bilateral EDI / Email (Table 29)', 'Cloud PCS + TAS so với EDI Song phương / Email (Bảng 29)')}
+                {t('Cloud PCS + TAS vs. Bilateral EDI / Email (Table 30)', 'Cloud PCS + TAS so với EDI Song phương / Email (Bảng 30)')}
               </h3>
               <p className="text-xs text-slate-500 mt-0.5">
                 {t(

@@ -18,9 +18,10 @@ export const SEED_CONTAINER_NOS = {
 } as const;
 
 /**
- * Reference Terminal Systems & Stakeholders (Final Report Section 1.1 & Table 18):
- * - TOPX TOS since 2008 [37], ePort portal since 2012 [16], TOPOVN since 2015 [16],
- *   VASSCM customs link since 2018 [41], e-DO from 2019–2020 [16, 30], Gate C Autogate OCR since May 2024 [16].
+ * Reference Terminal Systems & Stakeholders (Final Report Section 1.1 & Table 19):
+ * - TOPX TOS since 2008 (Saigon Newport Corporation, n.d.), ePort portal since 2012 (Hoàng Liêm & Quang Quý, 2025),
+ *   TOPOVN since 2015, VASSCM customs link since 2018 (Viet Nam News, 2018), e-DO from 2019–2020,
+ *   Gate C Autogate OCR since May 2024.
  */
 export const SEED_TENANTS: Tenant[] = [
   {
@@ -296,7 +297,7 @@ export function buildSeedContainers(demoDate: string): SeedContainerRow[] {
 }
 
 /**
- * Official Final Report Section 3.1 (Figure 3, Table 13, Table 14):
+ * Official Final Report Section 3.1 (Figure 3, Table 14, Table 15):
  * 5-Layer Community-Cloud SaaS hosted in Viet Nam (Zone A active + Zone B active + Second-Location DR warm standby)
  * linked via Private Link / mTLS to on-premise Tan Cang – Cat Lai (TOPX/TOPOVN, ePort/e-DO SSO, Gate C OCR + 4h Edge Cache).
  */
@@ -316,9 +317,9 @@ export const CLOUD_ARCHITECTURE_LAYERS: CloudLayerInfo[] = [
       'Cổng API + tường lửa WAF, giới hạn tốc độ, cổng web tiếng Việt miễn phí cho doanh nghiệp nhỏ, back-end ứng dụng tài xế, điểm cuối UN/EDIFACT (K = n)',
     slaTarget: 'Gate API RTO ≤ 5 min | RPO ≈ 0',
     rtoRpoStrategyEn:
-      'Active/active across Zone A & Zone B in Viet Nam + 4-hour local Gate Edge Cache at Gate C (keeps lanes running even if cloud region fails, per Oct 19–20, 2025 AWS outage lesson [11])',
+      'Active/active across Zone A & Zone B in Viet Nam + 4-hour local Gate Edge Cache at Gate C (keeps lanes running even if cloud region fails, per Oct 19–20, 2025 AWS outage lesson — AWS, 2025)',
     rtoRpoStrategyVi:
-      'Active/Active trên Zone A & Zone B tại Việt Nam + Bộ đệm Biên 4 giờ tại Cổng C (cổng vẫn quét QR ngoại tuyến khi mất mạng vùng, rút kinh nghiệm sự cố AWS 19–20/10/2025 [11])',
+      'Active/Active trên Zone A & Zone B tại Việt Nam + Bộ đệm Biên 4 giờ tại Cổng C (cổng vẫn quét QR ngoại tuyến khi mất mạng vùng, rút kinh nghiệm sự cố AWS 19–20/10/2025 — AWS, 2025)',
     painPointsSolved: ['P1', 'P3'],
   },
   {
@@ -336,9 +337,9 @@ export const CLOUD_ARCHITECTURE_LAYERS: CloudLayerInfo[] = [
       'Đăng nhập một lần (SSO) tích hợp ePort (từ 2012) & e-DO (2019–2020), kiểm soát theo tenant_id (OWASP API Top 10), ủy quyền chuyến cho nhà xe, nhật ký kiểm toán (người gửi sở hữu dữ liệu, Luật 91/2025/QH15)',
     slaTarget: 'Zero Cross-Tenant Leakage | mTLS',
     rtoRpoStrategyEn:
-      'Gate C face images stay at the terminal edge and are never sent to the cloud PCS (Table 33); mutual TLS protects hybrid private link to SNP premises',
+      'Gate C face images stay at the terminal edge and are never sent to the cloud PCS (Table 34); mutual TLS protects hybrid private link to SNP premises',
     rtoRpoStrategyVi:
-      'Ảnh khuôn mặt Autogate xử lý tại biên Cổng C, tuyệt đối không tải lên Cloud PCS (Bảng 33); kết nối riêng mTLS về hạ tầng nội bộ Tân Cảng',
+      'Ảnh khuôn mặt Autogate xử lý tại biên Cổng C, tuyệt đối không tải lên Cloud PCS (Bảng 34); kết nối riêng mTLS về hạ tầng nội bộ Tân Cảng',
     painPointsSolved: ['P2'],
   },
   {
@@ -356,9 +357,9 @@ export const CLOUD_ARCHITECTURE_LAYERS: CloudLayerInfo[] = [
       'Bộ dịch UN/EDIFACT ↔ JSON chuẩn, REST API, kiểm tra chữ số ISO 6346 ngay từ gốc, đẩy sự kiện Webhook trong vài giây (xóa bỏ độ trễ gửi theo lô D2)',
     slaTarget: 'Tracking RTO ≤ 4 h | RPO ≤ 15 min',
     rtoRpoStrategyEn:
-      'Pilot-light event bus with durable queue replay across 8 existing interfaces (Table 18: Lines, Forwarders, VASSCM 2018, Banks Payment API, Truckers, TOPX/TOPOVN, ePort, Autogate)',
+      'Pilot-light event bus with durable queue replay across 8 existing interfaces (Table 19: Lines, Forwarders, VASSCM 2018, Banks Payment API, Truckers, TOPX/TOPOVN, ePort, Autogate)',
     rtoRpoStrategyVi:
-      'Kiến trúc Pilot-light phát lại sự kiện hàng đợi qua 8 điểm tích hợp hiện hữu (Bảng 18: Hãng tàu, Forwarder, VASSCM 2018, API Ngân hàng, Nhà xe, TOPX/TOPOVN, ePort, Autogate)',
+      'Kiến trúc Pilot-light phát lại sự kiện hàng đợi qua 8 điểm tích hợp hiện hữu (Bảng 19: Hãng tàu, Forwarder, VASSCM 2018, API Ngân hàng, Nhà xe, TOPX/TOPOVN, ePort, Autogate)',
     painPointsSolved: ['P1', 'P2'],
   },
   {
@@ -396,9 +397,9 @@ export const CLOUD_ARCHITECTURE_LAYERS: CloudLayerInfo[] = [
       'CSDL dùng chung gắn tenant_id trên mọi bản ghi, khóa mã hóa riêng cho dữ liệu cá nhân, kho sự kiện, bản sao lưu bất biến đa phiên bản (chống mã độc tống tiền), xuất chuẩn mở chống phụ thuộc nhà cung cấp',
     slaTarget: 'Invoicing & KPI RTO ≤ 24 h | RPO ≤ 24 h',
     rtoRpoStrategyEn:
-      'Primary data hosted in Viet Nam (AWS Hanoi Local Zone June 2026 [3]; Cybersecurity Law 116/2025/QH15 [28] 15% security investment); backup & restore for billing and KPI reports',
+      'Primary data hosted in Viet Nam (AWS Hanoi Local Zone, June 2026; Cybersecurity Law 116/2025/QH15 Art. 38(1) — ≥ 15% security share for SOEs like SNP, prudent benchmark otherwise); backup & restore for billing and KPI reports',
     rtoRpoStrategyVi:
-      'Dữ liệu gốc lưu trữ tại Việt Nam (AWS Hanoi Local Zone 06/2026 [3]; Luật An ninh mạng 116/2025/QH15 [28] dành 15% vốn cho an ninh mạng); sao lưu & khôi phục cho đối soát phí và báo cáo KPI',
+      'Dữ liệu gốc lưu trữ tại Việt Nam (AWS Hanoi Local Zone 06/2026; Luật An ninh mạng 116/2025/QH15 Điều 38(1) — ≥ 15% vốn an ninh cho DNNN như SNP, giữ làm chuẩn thận trọng nếu tư nhân đầu tư); sao lưu & khôi phục cho đối soát phí và báo cáo KPI',
     painPointsSolved: ['P1', 'P2', 'P3', 'P4'],
   },
 ];

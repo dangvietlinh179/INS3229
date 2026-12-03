@@ -240,7 +240,7 @@ export default function QueueKpiLabPage({
   const applyStressPreset = useCallback((kind: 'surge30' | 'lanes4') => {
     setLiveDesRun(null);
     if (kind === 'surge30') {
-      setWhatIf((p) => ({ ...p, N: 2040, L: 6, s: 2.0, cv: 0.3, useTas: true, rhoStar: 0.85, compliance: 0.85, phi: 0.9 }));
+      setWhatIf((p) => ({ ...p, N: 2041, L: 6, s: 2.0, cv: 0.3, useTas: true, rhoStar: 0.85, compliance: 0.85, phi: 0.9 }));
     } else {
       setWhatIf((p) => ({ ...p, N: 1570, L: 4, s: 2.0, cv: 0.3, useTas: true, rhoStar: 0.85, compliance: 0.85, phi: 0.9 }));
     }
@@ -1170,7 +1170,7 @@ export default function QueueKpiLabPage({
                 onClick={() => applyStressPreset('surge30')}
                 className="px-2.5 py-1 rounded-lg text-xs font-semibold border bg-amber-50 hover:bg-amber-100 text-amber-800 border-amber-200 transition cursor-pointer"
               >
-                {t('+30% Peak Surge (2,040/d)', 'Cao điểm +30% (2.040 xe)')}
+                {t('+30% Peak Surge (2,041/d)', 'Cao điểm +30% (2.041 xe)')}
               </button>
               <button
                 type="button"
@@ -1247,7 +1247,7 @@ export default function QueueKpiLabPage({
                     type="range"
                     min={1000}
                     max={2400}
-                    step={10}
+                    step={1}
                     value={whatIf.N}
                     onChange={(e) => {
                       setLiveDesRun(null);
@@ -2086,10 +2086,10 @@ export default function QueueKpiLabPage({
                 note: t('Near zero as expected', 'Gần bằng 0 đúng lý thuyết'),
               },
               {
-                title: t('4. Statistical Precision', '4. Độ chính xác'),
-                line1: '200 replications (seed 12)',
-                line2: '95% CI ≈ ±4% of mean',
-                note: t('Verified vs SimPy FIFO', 'Khớp SimPy 4.1.2 FIFO'),
+                title: t('4. SimPy 4.1.2 Cross-Check (Table 21)', '4. Đối chiếu SimPy 4.1.2 (Bảng 21)'),
+                line1: '1-day: ΔW̄ = 0.0m, same Qmax · 200d CI ≈ ±4%',
+                line2: '50-day SimPy: 24.0m (S0) / 0.33m (S3)',
+                note: t('Independent FIFO queue verified', 'Khớp độc lập trên SimPy 4.1.2'),
               },
             ].map((card) => (
               <div key={card.title} className="rounded-xl bg-white border border-slate-200/90 p-4 space-y-1">
