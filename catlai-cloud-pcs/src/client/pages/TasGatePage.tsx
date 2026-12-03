@@ -5,6 +5,7 @@ import {
   AlertTriangle,
   ArrowLeftRight,
   CheckCircle2,
+  Download,
   FileCheck2,
   Lock,
   QrCode,
@@ -12,6 +13,7 @@ import {
   ScanLine,
   ShieldAlert,
   Sparkles,
+  Trash2,
   Truck,
   Unlock,
   WifiOff,
@@ -78,6 +80,7 @@ export const TasGatePage: React.FC<TasGatePageProps> = ({
   const [gateScanResult, setGateScanResult] = useState<{
     ok: boolean;
     latencyMs: number;
+    offlineVerified?: boolean;
     eir?: EirRecord;
     errorEn?: string;
     errorVi?: string;
@@ -167,11 +170,13 @@ export const TasGatePage: React.FC<TasGatePageProps> = ({
     if (!selectedSlot || selectedSlot.status === 'GREEN') return [];
     return slots
       .filter((s) => s.status === 'GREEN' && s.available > 0)
-      .sort(
-        (a, b) =>
-          Math.abs(a.slotIndex - selectedSlot.slotIndex) -
-          Math.abs(b.slotIndex - selectedSlot.slotIndex)
-      )
+      .sort((a, b) => {
+        const distA = Math.abs(a.slotIndex - selectedSlot.slotIndex);
+        const distB = Math.abs(b.slotIndex - selectedSlot.slotIndex);
+        if (distA !== distB) return distA - distB;
+        // Equation (6): ties go to the later slot
+        return b.slotIndex - a.slotIndex;
+      })
       .slice(0, 3);
   }, [slots, selectedSlot]);
 
@@ -278,6 +283,44 @@ export const TasGatePage: React.FC<TasGatePageProps> = ({
     }
   };
 
+  const handleCancelBooking = async () => {
+    if (!selectedContainer) return;
+    setSubmitting(true);
+    setBanner(null);
+    try {
+      const res = await fetch('/api/tas/cancel', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ containerId: selectedContainer.id }),
+      });
+      const data = (await res.json()) as {
+        error?: string;
+        errorEn?: string;
+        errorVi?: string;
+      };
+      if (!res.ok) {
+        throw new Error(data?.errorEn || data?.error || `HTTP ${res.status}`);
+      }
+      if (scanTokenInput && selectedContainer.qrToken === scanTokenInput) {
+        setScanTokenInput('');
+      }
+      await fetchTasAndState();
+      setBanner({
+        type: 'success',
+        textEn: `Cancelled slot for ${selectedContainer.containerNo} (0 VND fee) and returned capacity to the pool.`,
+        textVi: `Đã hủy lịch hẹn cho ${selectedContainer.containerNo} (phí 0₫) và trả slot về quỹ chung.`,
+      });
+    } catch (err) {
+      setBanner({
+        type: 'error',
+        textEn: `Cancel failed: ${err instanceof Error ? err.message : 'Unknown'}`,
+        textVi: `Lỗi hủy slot: ${err instanceof Error ? err.message : 'Không xác định'}`,
+      });
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
   const handleExpireSoftHolds = async () => {
     setSubmitting(true);
     setBanner(null);
@@ -334,6 +377,64 @@ export const TasGatePage: React.FC<TasGatePageProps> = ({
       return;
     }
 
+    // Real Offline 4h Gate Edge Cache mode: verify locally with zero WAN request
+    if (offlineEdgeCacheMode && !simulateException) {
+      const t0 = performance.now();
+      const normPlate = (p: string) => p.toUpperCase().replace(/[\s\-._]/g, '');
+      const cachedMatch = confirmedContainersWithQr.find(
+        (c) => c.qrToken === tokenToScan
+      );
+      const elapsed = Math.max(2, Math.round(performance.now() - t0 + 2));
+
+      if (!cachedMatch) {
+        setGateScanResult({
+          ok: false,
+          latencyMs: elapsed,
+          offlineVerified: true,
+          errorEn:
+            'Offline 4h Edge Cache miss: QR token not found in locally synced valid-pass list (forged, revoked, or already gated out).',
+          errorVi:
+            'Bộ đệm biên 4h từ chối: Không tìm thấy mã QR trong danh sách thẻ hợp lệ đồng bộ cục bộ (giả mạo, bị thu hồi hoặc đã qua cổng).',
+        });
+        return;
+      }
+
+      const expectedPlate = cachedMatch.truckPlate || '';
+      if (!plateToScan || normPlate(plateToScan) !== normPlate(expectedPlate)) {
+        setGateScanResult({
+          ok: false,
+          latencyMs: elapsed,
+          offlineVerified: true,
+          errorEn: `Offline Edge OCR Mismatch: Camera read '${plateToScan || 'EMPTY'}', expected cached plate '${expectedPlate}'.`,
+          errorVi: `Sai khớp biển số tại Bộ đệm biên: Camera đọc '${plateToScan || 'TRỐNG'}', biển số đồng bộ là '${expectedPlate}'.`,
+        });
+        return;
+      }
+
+      const offlineEirNo = `EIR-EDGE-${cachedMatch.containerNo.slice(-4)}`;
+      setGateScanResult({
+        ok: true,
+        latencyMs: elapsed,
+        offlineVerified: true,
+        eir: {
+          eirNo: offlineEirNo,
+          containerId: cachedMatch.id,
+          containerNo: cachedMatch.containerNo,
+          blNo: cachedMatch.blNo,
+          truckPlate: expectedPlate,
+          slotLabel: cachedMatch.bookedSlotLabel || '07:00–08:00',
+          yardBlock: cachedMatch.yardBlock,
+          dualExportContainerNo: cachedMatch.dualExportContainerNo,
+          gateLane: 'Gate C - Offline Edge Lane 02',
+          processingSec: 120.0,
+          r2ObjectKey: `pending-sync/${offlineEirNo}.json`,
+          signatureHash: 'LOCAL_EDGE_CACHE_QUEUED_FOR_WAN_SYNC',
+          closedAt: new Date().toISOString(),
+        },
+      });
+      return;
+    }
+
     setScanningGate(true);
     const t0 = performance.now();
     try {
@@ -371,6 +472,7 @@ export const TasGatePage: React.FC<TasGatePageProps> = ({
       setGateScanResult({
         ok: true,
         latencyMs: elapsed,
+        offlineVerified: false,
         eir: data?.eir ?? data?.eirRecord,
       });
       await fetchTasAndState();
@@ -392,7 +494,7 @@ export const TasGatePage: React.FC<TasGatePageProps> = ({
   );
 
   const confirmedContainersWithQr = useMemo(
-    () => containers.filter((c) => Boolean(c.qrToken)),
+    () => containers.filter((c) => c.tasStatus === 'CONFIRMED' && Boolean(c.qrToken)),
     [containers]
   );
 
@@ -762,9 +864,32 @@ export const TasGatePage: React.FC<TasGatePageProps> = ({
               {/* Clean QR Gate Pass Card */}
               {selectedContainer && (
                 <div className="rounded-xl bg-white border border-slate-200/90 p-5">
-                  {selectedContainer.qrToken &&
-                  (selectedContainer.tasStatus === 'CONFIRMED' ||
-                    selectedContainer.tasStatus === 'GATE_OUT_CLOSED') ? (
+                  {selectedContainer.tasStatus === 'GATE_OUT_CLOSED' ? (
+                    <div className="flex flex-wrap items-center justify-between gap-3">
+                      <div className="space-y-1 text-xs">
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-200 font-semibold text-[11px]">
+                          <FileCheck2 className="w-3 h-3 text-emerald-600" />
+                          {t('Gate-Out Completed (e-EIR Closed)', 'Đã qua Cổng C — Đóng phiếu e-EIR')}
+                        </span>
+                        <div className="font-mono text-base font-bold text-slate-900">
+                          {selectedContainer.containerNo}
+                        </div>
+                        <div className="text-slate-500 font-mono">
+                          {selectedContainer.eirNo || 'e-EIR'} · {selectedContainer.bookedSlotLabel} · {selectedContainer.truckPlate}
+                        </div>
+                      </div>
+                      {selectedContainer.eirNo && (
+                        <a
+                          href={`/api/eir/${encodeURIComponent(selectedContainer.eirNo)}?download=1`}
+                          download={`${selectedContainer.eirNo}.json`}
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition"
+                        >
+                          <Download className="w-3.5 h-3.5" />
+                          <span>{t('Download e-EIR (R2)', 'Tải e-EIR (R2)')}</span>
+                        </a>
+                      )}
+                    </div>
+                  ) : selectedContainer.qrToken && selectedContainer.tasStatus === 'CONFIRMED' ? (
                     <div className="flex items-center gap-4">
                       <div className="p-2 rounded-lg border border-slate-200 bg-white shrink-0">
                         <QRCodeSVG value={selectedContainer.qrToken} size={108} level="M" />
@@ -781,25 +906,36 @@ export const TasGatePage: React.FC<TasGatePageProps> = ({
                           {selectedContainer.bookedSlotLabel} ·{' '}
                           <span className="font-mono text-slate-700">{selectedContainer.truckPlate}</span>
                         </div>
-                        <button
-                          type="button"
-                          onClick={() => {
-                            const tok = selectedContainer.qrToken || '';
-                            const plt = selectedContainer.truckPlate || '51C-889.24';
-                            setScanTokenInput(tok);
-                            setScanPlateInput(plt);
-                            setActiveTab('gate');
-                            handleGateScan(tok, plt);
-                          }}
-                          className="mt-1 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-semibold transition cursor-pointer"
-                        >
-                          <ScanLine className="w-3.5 h-3.5" />
-                          <span>{t('Scan at Gate C →', 'Quét tại Cổng C →')}</span>
-                        </button>
+                        <div className="flex flex-wrap items-center gap-2 pt-1">
+                          <button
+                            type="button"
+                            onClick={() => {
+                              const tok = selectedContainer.qrToken || '';
+                              const plt = selectedContainer.truckPlate || '51C-889.24';
+                              setScanTokenInput(tok);
+                              setScanPlateInput(plt);
+                              setActiveTab('gate');
+                              handleGateScan(tok, plt);
+                            }}
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-semibold transition cursor-pointer"
+                          >
+                            <ScanLine className="w-3.5 h-3.5" />
+                            <span>{t('Scan at Gate C →', 'Quét tại Cổng C →')}</span>
+                          </button>
+                          <button
+                            type="button"
+                            disabled={submitting}
+                            onClick={handleCancelBooking}
+                            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-white hover:bg-rose-50 text-rose-700 border border-rose-200 text-xs font-medium transition cursor-pointer"
+                          >
+                            <Trash2 className="w-3.5 h-3.5" />
+                            <span>{t('Cancel Slot', 'Hủy Slot')}</span>
+                          </button>
+                        </div>
                       </div>
                     </div>
                   ) : (
-                    <div className="text-center py-3 space-y-1.5">
+                    <div className="text-center py-3 space-y-2">
                       <ShieldAlert className="w-6 h-6 text-amber-500 mx-auto" />
                       <div className="text-sm font-semibold text-slate-900">
                         {selectedContainer.tasStatus === 'SOFT_HOLD'
@@ -814,6 +950,17 @@ export const TasGatePage: React.FC<TasGatePageProps> = ({
                           'Mã QR tự động mở khóa khi đủ e-D/O, Hải quan CLEAR và Phí PAID.'
                         )}
                       </p>
+                      {selectedContainer.tasStatus === 'SOFT_HOLD' && (
+                        <button
+                          type="button"
+                          disabled={submitting}
+                          onClick={handleCancelBooking}
+                          className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-white hover:bg-rose-50 text-rose-700 border border-rose-200 text-xs font-medium transition cursor-pointer"
+                        >
+                          <Trash2 className="w-3.5 h-3.5" />
+                          <span>{t('Release Soft Hold (0 VND)', 'Hủy Giữ chỗ Tạm (0₫)')}</span>
+                        </button>
+                      )}
                     </div>
                   )}
                 </div>
@@ -1034,13 +1181,28 @@ export const TasGatePage: React.FC<TasGatePageProps> = ({
                           {t('BARRIER OPEN — Closed e-EIR Issued', 'MỞ BARIE — Đã Cấp Phiếu e-EIR Đóng')}
                         </div>
                         <div className="text-xs text-emerald-700 font-mono">
-                          {offlineEdgeCacheMode ? 'Edge Cache' : 'Verified'} · {gateScanResult.latencyMs} ms · s = 2.0 min
+                          {gateScanResult.offlineVerified
+                            ? t('Offline 4h Edge Cache (No WAN)', 'Bộ đệm biên 4h (Không cần mạng WAN)')
+                            : t('Cloud Verified', 'Xác thực Cloud')}{' '}
+                          · {gateScanResult.latencyMs} ms · s = 2.0 min
                         </div>
                       </div>
                     </div>
-                    <span className="px-2.5 py-1 rounded-full bg-emerald-600 text-white font-mono text-xs font-bold">
-                      {gateScanResult.eir.eirNo}
-                    </span>
+                    <div className="flex items-center gap-2">
+                      <span className="px-2.5 py-1 rounded-full bg-emerald-600 text-white font-mono text-xs font-bold">
+                        {gateScanResult.eir.eirNo}
+                      </span>
+                      {!gateScanResult.offlineVerified && (
+                        <a
+                          href={`/api/eir/${encodeURIComponent(gateScanResult.eir.eirNo)}?download=1`}
+                          download={`${gateScanResult.eir.eirNo}.json`}
+                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white hover:bg-emerald-50 text-emerald-800 border border-emerald-300 text-xs font-semibold transition"
+                        >
+                          <Download className="w-3.5 h-3.5" />
+                          <span>JSON</span>
+                        </a>
+                      )}
+                    </div>
                   </div>
 
                   <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs">
@@ -1107,6 +1269,7 @@ export const TasGatePage: React.FC<TasGatePageProps> = ({
                         <th className="py-2 px-3">{t('Container', 'Container')}</th>
                         <th className="py-2 px-3">{t('Plate', 'Biển số')}</th>
                         <th className="py-2 px-3">{t('Slot', 'Khung giờ')}</th>
+                        <th className="py-2 px-3 text-right">{t('R2 File', 'Tệp R2')}</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-slate-100 font-mono">
@@ -1116,6 +1279,16 @@ export const TasGatePage: React.FC<TasGatePageProps> = ({
                           <td className="py-2 px-3 text-slate-900">{eir.containerNo}</td>
                           <td className="py-2 px-3 text-slate-600">{eir.truckPlate}</td>
                           <td className="py-2 px-3 text-slate-500">{eir.slotLabel}</td>
+                          <td className="py-2 px-3 text-right font-sans">
+                            <a
+                              href={`/api/eir/${encodeURIComponent(eir.eirNo)}?download=1`}
+                              download={`${eir.eirNo}.json`}
+                              className="inline-flex items-center gap-1 text-sky-700 hover:underline font-medium"
+                            >
+                              <Download className="w-3 h-3" />
+                              <span>JSON</span>
+                            </a>
+                          </td>
                         </tr>
                       ))}
                     </tbody>

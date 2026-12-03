@@ -421,6 +421,89 @@ export class SlotCoordinatorDO extends DurableObject<Env> {
     };
   }
 
+  async demoteToSoftHold(
+    date: string,
+    containerId: string
+  ): Promise<{ demoted: boolean; slotIndex: number | null; slots: TasSlot[] }> {
+    this.ensureSeeded(date);
+    const activeConfirmed = this.ctx.storage.sql
+      .exec<BookingRow>(
+        `SELECT id, container_id, container_no, slot_index, truck_plate, dual_export_no, status, expires_at
+         FROM slot_bookings
+         WHERE container_id = ? AND status = 'CONFIRMED'`,
+        containerId
+      )
+      .toArray();
+
+    if (activeConfirmed.length === 0) {
+      return { demoted: false, slotIndex: null, slots: this.readAllSlots() };
+    }
+
+    const booking = activeConfirmed[0];
+    const expiresAtMs = Date.now() + 4 * 3600 * 1000;
+    this.ctx.storage.sql.exec(
+      "UPDATE slot_bookings SET status = 'SOFT_HOLD', expires_at = ? WHERE id = ?",
+      expiresAtMs,
+      booking.id
+    );
+    this.ctx.storage.sql.exec(
+      'UPDATE slot_quotas SET booked = MAX(0, booked - 1), soft_holds = soft_holds + 1 WHERE slot_index = ?',
+      booking.slot_index
+    );
+    await this.ctx.storage.setAlarm(expiresAtMs);
+
+    return {
+      demoted: true,
+      slotIndex: booking.slot_index,
+      slots: this.readAllSlots(),
+    };
+  }
+
+  async cancelBooking(
+    date: string,
+    containerId: string
+  ): Promise<{ cancelled: boolean; slotIndex: number | null; slots: TasSlot[] }> {
+    this.ensureSeeded(date);
+    const activeBookings = this.ctx.storage.sql
+      .exec<BookingRow>(
+        `SELECT id, container_id, container_no, slot_index, truck_plate, dual_export_no, status, expires_at
+         FROM slot_bookings
+         WHERE container_id = ? AND status IN ('CONFIRMED', 'SOFT_HOLD')`,
+        containerId
+      )
+      .toArray();
+
+    if (activeBookings.length === 0) {
+      return { cancelled: false, slotIndex: null, slots: this.readAllSlots() };
+    }
+
+    let releasedSlot: number | null = null;
+    for (const prev of activeBookings) {
+      releasedSlot = prev.slot_index;
+      if (prev.status === 'CONFIRMED') {
+        this.ctx.storage.sql.exec(
+          'UPDATE slot_quotas SET booked = MAX(0, booked - 1) WHERE slot_index = ?',
+          prev.slot_index
+        );
+      } else if (prev.status === 'SOFT_HOLD') {
+        this.ctx.storage.sql.exec(
+          'UPDATE slot_quotas SET soft_holds = MAX(0, soft_holds - 1) WHERE slot_index = ?',
+          prev.slot_index
+        );
+      }
+      this.ctx.storage.sql.exec(
+        "UPDATE slot_bookings SET status = 'CANCELLED', expires_at = NULL WHERE id = ?",
+        prev.id
+      );
+    }
+
+    return {
+      cancelled: true,
+      slotIndex: releasedSlot,
+      slots: this.readAllSlots(),
+    };
+  }
+
   async expireSoftHolds(date: string): Promise<DoExpireResult> {
     this.ensureSeeded(date);
     const activeHolds = this.ctx.storage.sql

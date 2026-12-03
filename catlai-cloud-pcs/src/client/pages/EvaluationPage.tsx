@@ -502,7 +502,10 @@ export default function EvaluationPage(): React.ReactElement {
                   {t('Cumulative Discounted Net Benefit (10 Years)', 'Lợi ích Ròng Chiết khấu Tích lũy (10 Năm)')}
                 </h3>
                 <p className="text-xs text-slate-500 mb-3">
-                  {t('30% ramp in Year 1, 70% in Year 2, 100% from Year 3.', 'Hấp thụ 30% Năm 1, 70% Năm 2 và 100% từ Năm 3.')}
+                  {t(
+                    `${Math.round(cba.inputs.rampYear1 * 100)}% ramp in Year 1, ${Math.round(cba.inputs.rampYear2 * 100)}% in Year 2, 100% from Year 3.`,
+                    `Hấp thụ ${Math.round(cba.inputs.rampYear1 * 100)}% Năm 1, ${Math.round(cba.inputs.rampYear2 * 100)}% Năm 2 và 100% từ Năm 3.`
+                  )}
                 </p>
                 <div className="h-56">
                   <ResponsiveContainer width="100%" height="100%">
@@ -558,56 +561,56 @@ export default function EvaluationPage(): React.ReactElement {
                   <thead>
                     <tr className="bg-slate-50 text-slate-600 border-b border-slate-200">
                       <th className="py-2 px-3 text-left font-sans">{t('Cost Item (bn VND)', 'Khoản mục (tỷ VNĐ)')}</th>
-                      <th className="py-2 px-3">Low</th>
-                      <th className="py-2 px-3 bg-emerald-50/50 text-emerald-900 font-bold">Base</th>
-                      <th className="py-2 px-3">High</th>
+                      <th className="py-2 px-3">{t('Low', 'Thấp')}</th>
+                      <th className="py-2 px-3 bg-emerald-50/50 text-emerald-900 font-bold">{t('Base', 'Cơ sở')}</th>
+                      <th className="py-2 px-3">{t('High', 'Cao')}</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100">
                     <tr>
-                      <td className="py-2 px-3 text-left font-sans text-slate-700">Build & integration (180/300/500 PM)</td>
+                      <td className="py-2 px-3 text-left font-sans text-slate-700">{t('Build & integration (180/300/500 PM)', 'Phát triển & tích hợp (180/300/500 PM)')}</td>
                       <td className="py-2 px-3">{cba.costs.low.buildLabourBn.toFixed(1)}</td>
                       <td className="py-2 px-3 bg-emerald-50/30 font-semibold">{cba.costs.base.buildLabourBn.toFixed(1)}</td>
                       <td className="py-2 px-3">{cba.costs.high.buildLabourBn.toFixed(1)}</td>
                     </tr>
                     <tr>
-                      <td className="py-2 px-3 text-left font-sans text-slate-700">Onboarding & training</td>
+                      <td className="py-2 px-3 text-left font-sans text-slate-700">{t('Onboarding & training', 'Chuyển đổi & đào tạo')}</td>
                       <td className="py-2 px-3">{cba.costs.low.onboardingBn.toFixed(1)}</td>
                       <td className="py-2 px-3 bg-emerald-50/30 font-semibold">{cba.costs.base.onboardingBn.toFixed(1)}</td>
                       <td className="py-2 px-3">{cba.costs.high.onboardingBn.toFixed(1)}</td>
                     </tr>
                     <tr>
-                      <td className="py-2 px-3 text-left font-sans text-slate-700">Gate QR readers & edge cache</td>
+                      <td className="py-2 px-3 text-left font-sans text-slate-700">{t('Gate QR readers & edge cache', 'Đầu đọc QR & bộ đệm biên cổng')}</td>
                       <td className="py-2 px-3">{cba.costs.low.gateEquipmentBn.toFixed(1)}</td>
                       <td className="py-2 px-3 bg-emerald-50/30 font-semibold">{cba.costs.base.gateEquipmentBn.toFixed(1)}</td>
                       <td className="py-2 px-3">{cba.costs.high.gateEquipmentBn.toFixed(1)}</td>
                     </tr>
                     <tr>
-                      <td className="py-2 px-3 text-left font-sans text-slate-700">Cybersecurity (15% Law 116/2025)</td>
+                      <td className="py-2 px-3 text-left font-sans text-slate-700">{t('Cybersecurity (15% Law 116/2025)', 'An ninh mạng (15% Luật 116/2025)')}</td>
                       <td className="py-2 px-3">{cba.costs.low.cybersecurityBn.toFixed(1)}</td>
                       <td className="py-2 px-3 bg-emerald-50/30 font-semibold">{cba.costs.base.cybersecurityBn.toFixed(1)}</td>
                       <td className="py-2 px-3">{cba.costs.high.cybersecurityBn.toFixed(1)}</td>
                     </tr>
                     <tr>
-                      <td className="py-2 px-3 text-left font-sans text-slate-700">Contingency (10/20/30%)</td>
+                      <td className="py-2 px-3 text-left font-sans text-slate-700">{t('Contingency (10/20/30%)', 'Dự phòng phí (10/20/30%)')}</td>
                       <td className="py-2 px-3">{cba.costs.low.contingencyBn.toFixed(1)}</td>
                       <td className="py-2 px-3 bg-emerald-50/30 font-semibold">{cba.costs.base.contingencyBn.toFixed(1)}</td>
                       <td className="py-2 px-3">{cba.costs.high.contingencyBn.toFixed(1)}</td>
                     </tr>
                     <tr className="bg-slate-50 font-bold text-slate-900">
-                      <td className="py-2 px-3 text-left font-sans">CAPEX I0</td>
+                      <td className="py-2 px-3 text-left font-sans">{t('CAPEX I0', 'Tổng vốn đầu tư (CAPEX I0)')}</td>
                       <td className="py-2 px-3">{cba.costs.low.capexBn.toFixed(1)}</td>
                       <td className="py-2 px-3 bg-emerald-50 text-emerald-900">{cba.costs.base.capexBn.toFixed(1)}</td>
                       <td className="py-2 px-3">{cba.costs.high.capexBn.toFixed(1)}</td>
                     </tr>
                     <tr>
-                      <td className="py-2 px-3 text-left font-sans text-slate-700">Annual OPEX O</td>
+                      <td className="py-2 px-3 text-left font-sans text-slate-700">{t('Annual OPEX O', 'Chi phí vận hành hàng năm (OPEX)')}</td>
                       <td className="py-2 px-3">{cba.costs.low.opexBn.toFixed(1)}</td>
                       <td className="py-2 px-3 bg-emerald-50/30 font-semibold">{cba.costs.base.opexBn.toFixed(1)}</td>
                       <td className="py-2 px-3">{cba.costs.high.opexBn.toFixed(1)}</td>
                     </tr>
                     <tr className="font-bold text-slate-900 border-t border-slate-200">
-                      <td className="py-2.5 px-3 text-left font-sans">Cost-Recovery Fee fp (₫/tx)</td>
+                      <td className="py-2.5 px-3 text-left font-sans">{t('Cost-Recovery Fee fp (₫/tx)', 'Phí thu hồi vốn fp (₫/lượt)')}</td>
                       <td className="py-2.5 px-3 text-sky-700">{Math.round(cba.costs.low.feePerPcsTxVnd).toLocaleString()} ₫</td>
                       <td className="py-2.5 px-3 bg-emerald-50 text-emerald-800">{Math.round(cba.costs.base.feePerPcsTxVnd).toLocaleString()} ₫</td>
                       <td className="py-2.5 px-3 text-amber-700">{Math.round(cba.costs.high.feePerPcsTxVnd).toLocaleString()} ₫</td>

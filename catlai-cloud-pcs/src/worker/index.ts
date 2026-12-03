@@ -443,10 +443,11 @@ async function seedFreshCatLaiDataset(
     );
   }
 
-  // Seed closed e-EIR record for TCNU container
+  // Seed closed e-EIR record for TCNU container (D1 + R2 archive)
   const sampleEirHash = await sha256Hex(
     `EIR-CL-261202-001::${SEED_CONTAINER_NOS.TCNU_CLOSED_EIR}::51C-512.08`
   );
+  const sampleEirR2Key = `e-eir/${demoDate}/EIR-CL-261202-001.json`;
   stmts.push(
     env.DB.prepare(
       `INSERT INTO eir_records (
@@ -461,10 +462,41 @@ async function seedFreshCatLaiDataset(
       '51C-512.08',
       '06:00–07:00',
       'B01-RTG01',
-      `e-eir/${demoDate}/EIR-CL-261202-001.json`,
+      sampleEirR2Key,
       sampleEirHash
     )
   );
+  if (env.E_DOCS_BUCKET && typeof env.E_DOCS_BUCKET.put === 'function') {
+    try {
+      await env.E_DOCS_BUCKET.put(
+        sampleEirR2Key,
+        JSON.stringify(
+          {
+            documentType: 'ELECTRONIC_EQUIPMENT_INTERCHANGE_RECEIPT',
+            terminal: 'Tan Cang - Cat Lai (VNSGN)',
+            eirNo: 'EIR-CL-261202-001',
+            containerId: 'cnt-tcnu-06',
+            containerNo: SEED_CONTAINER_NOS.TCNU_CLOSED_EIR,
+            blNo: 'CMDUVNSGN9102',
+            truckPlate: '51C-512.08',
+            slotLabel: '06:00–07:00',
+            yardBlock: 'B01-RTG01',
+            dualExportContainerNo: null,
+            gateLane: 'Gate C - OCR Lane 01',
+            processingSec: 68.4,
+            r2ObjectKey: sampleEirR2Key,
+            signatureHash: sampleEirHash,
+            closedAt: `${demoDate}T06:24:00.000Z`,
+          },
+          null,
+          2
+        ),
+        { httpMetadata: { contentType: 'application/json' } }
+      );
+    } catch {
+      // Non-fatal in restricted sandboxes
+    }
+  }
 
   // Seed realistic 5-step event-driven webhook timeline
   const nowIso = new Date().toISOString();
@@ -856,6 +888,25 @@ app.post('/api/containers/ingest', async (c) => {
     );
   }
 
+  // Prevent duplicate container ingestion in D1
+  const existingContainer = await findContainerByIdOrNo(
+    c.env,
+    isoValidation.normalized
+  );
+  if (existingContainer) {
+    return c.json(
+      {
+        ok: false,
+        code: 'DUPLICATE_CONTAINER',
+        error: `Container ${isoValidation.normalized} already exists in Cloud PCS (B/L ${existingContainer.bl_no}).`,
+        errorEn: `Container ${isoValidation.normalized} already exists in Cloud PCS (B/L ${existingContainer.bl_no}).`,
+        errorVi: `Container ${isoValidation.normalized} đã tồn tại trên Cloud PCS (Vận đơn ${existingContainer.bl_no}).`,
+        container: mapContainerRow(existingContainer),
+      },
+      409
+    );
+  }
+
   const blNo =
     String(body.blNo ?? body.bl_no ?? '').trim() ||
     `BL-${isoValidation.ownerCode}-${isoValidation.serialNumber}`;
@@ -969,11 +1020,26 @@ app.post('/api/containers/:id/customs', async (c) => {
     .run();
 
   let updatedRow = (await findContainerByIdOrNo(c.env, row.id)) ?? row;
-  updatedRow = await autoPromoteSoftHoldIfReady(
-    c.env,
-    c.executionCtx,
-    updatedRow
-  );
+  if (status !== 'CLEAR' && updatedRow.tas_status === 'CONFIRMED') {
+    // Revoke QR Gate Pass & demote CONFIRMED slot back to SOFT_HOLD when Customs holds cargo
+    const holdDate = updatedRow.booked_date || DEFAULT_DEMO_DATE;
+    const stub = c.env.SLOT_COORDINATOR.getByName(`catlai-${holdDate}`);
+    await stub.demoteToSoftHold(holdDate, updatedRow.id);
+    await c.env.DB.prepare(
+      `UPDATE containers
+       SET tas_status = 'SOFT_HOLD', qr_token = NULL, pre_marshalled = 0, updated_at = datetime('now')
+       WHERE id = ?`
+    )
+      .bind(updatedRow.id)
+      .run();
+    updatedRow = (await findContainerByIdOrNo(c.env, updatedRow.id)) ?? updatedRow;
+  } else {
+    updatedRow = await autoPromoteSoftHoldIfReady(
+      c.env,
+      c.executionCtx,
+      updatedRow
+    );
+  }
 
   const webhook = await emitWebhookEvent(c.env, c.executionCtx, {
     eventType: `VASSCM_CUSTOMS_${status}`,
@@ -1203,13 +1269,14 @@ app.post('/api/tas/book', async (c) => {
 
   if (!doResult.ok) {
     const requestedLabel = SLOT_LABELS[slotIndex] ?? `Slot ${slotIndex}`;
+    const slotQuota = doResult.slots[slotIndex]?.quota ?? 153;
     return c.json(
       {
         ok: false,
         code: doResult.code ?? 'SLOT_FULL',
-        error: `Slot ${requestedLabel} has reached its ${110} trucks/h capacity quota. Advisory nearby green slots suggested per Nadi et al. (2022).`,
-        errorEn: `Slot ${requestedLabel} is full (110/110 trucks). Please select one of the suggested nearby green slots (Nadi et al., 2022).`,
-        errorVi: `Khung giờ ${requestedLabel} đã đầy hạn ngạch (110/110 xe). Hệ thống gợi ý các khung giờ xanh lân cận theo mô hình Nadi et al. (2022).`,
+        error: `Slot ${requestedLabel} has reached its ${slotQuota} trucks/h capacity quota. Advisory nearby green slots suggested per Nadi et al. (2022).`,
+        errorEn: `Slot ${requestedLabel} is full (${slotQuota}/${slotQuota} trucks). Please select one of the suggested nearby green slots (Nadi et al., 2022).`,
+        errorVi: `Khung giờ ${requestedLabel} đã đầy hạn ngạch (${slotQuota}/${slotQuota} xe). Hệ thống gợi ý các khung giờ xanh lân cận theo mô hình Nadi et al. (2022).`,
         advisorySlots: doResult.advisorySlots,
         slots: doResult.slots,
       },
@@ -1318,7 +1385,81 @@ app.post('/api/tas/book', async (c) => {
   });
 });
 
-// 8. POST /api/tas/expire-holds — Demonstrate T-4h Durable Object Alarm Releasing Unvalidated Holds
+// 8. POST /api/tas/cancel — Free Cancellation up to T-4h Cutoff (Table 17)
+app.post('/api/tas/cancel', async (c) => {
+  const body = await c.req.json<Record<string, unknown>>().catch((): Record<string, unknown> => ({}));
+  const date = String(body.date ?? '').trim() || DEFAULT_DEMO_DATE;
+  await ensureSchemaAndSeed(c.env, date);
+
+  const containerId = String(
+    body.containerId ?? body.container_id ?? body.containerNo ?? ''
+  ).trim();
+  const row = await findContainerByIdOrNo(c.env, containerId);
+  if (!row) {
+    return c.json(
+      {
+        ok: false,
+        code: 'CONTAINER_NOT_FOUND',
+        error: `Container '${containerId}' not found.`,
+        errorEn: `Container '${containerId}' not found.`,
+        errorVi: `Không tìm thấy container '${containerId}'.`,
+      },
+      404
+    );
+  }
+
+  if (row.tas_status === 'GATE_OUT_CLOSED') {
+    return c.json(
+      {
+        ok: false,
+        code: 'ALREADY_GATED_OUT',
+        error: `Container ${row.container_no} has already exited Gate C (${row.eir_no ?? 'e-EIR'}).`,
+        errorEn: `Container ${row.container_no} already completed gate-out (${row.eir_no ?? 'e-EIR'}).`,
+        errorVi: `Container ${row.container_no} đã hoàn tất qua Cổng C (${row.eir_no ?? 'e-EIR'}), không thể hủy lịch.`,
+      },
+      409
+    );
+  }
+
+  const bookingDate = row.booked_date || date;
+  const stub = c.env.SLOT_COORDINATOR.getByName(`catlai-${bookingDate}`);
+  const cancelRes = await stub.cancelBooking(bookingDate, row.id);
+
+  await c.env.DB.prepare(
+    `UPDATE containers
+     SET tas_status = 'UNBOOKED', booked_date = NULL, booked_slot = NULL,
+         booked_slot_label = NULL, dual_export_container_no = NULL,
+         qr_token = NULL, pre_marshalled = 0, updated_at = datetime('now')
+     WHERE id = ?`
+  )
+    .bind(row.id)
+    .run();
+
+  const updatedRow = (await findContainerByIdOrNo(c.env, row.id)) ?? row;
+  const webhook = await emitWebhookEvent(c.env, c.executionCtx, {
+    eventType: 'TAS_BOOKING_CANCELLED',
+    sourceActor: 'Tan Cang Trucking / TAS SlotCoordinatorDO',
+    targetActors: ['Community Slot Pool', 'SNP TOPX Yard Planner'],
+    containerNo: updatedRow.container_no,
+    tenantId: updatedRow.trucker_tenant || updatedRow.forwarder_tenant,
+    payload: {
+      releasedSlotIndex: cancelRes.slotIndex,
+      previousSlotLabel: row.booked_slot_label,
+      cancellationFeeVnd: 0,
+    },
+  });
+
+  return c.json({
+    ok: true,
+    cancelled: cancelRes.cancelled,
+    releasedSlotIndex: cancelRes.slotIndex,
+    slots: cancelRes.slots,
+    container: mapContainerRow(updatedRow),
+    webhook,
+  });
+});
+
+// 8b. POST /api/tas/expire-holds — Demonstrate T-4h Durable Object Alarm Releasing Unvalidated Holds
 app.post('/api/tas/expire-holds', async (c) => {
   const body = await c.req.json<Record<string, unknown>>().catch((): Record<string, unknown> => ({}));
   const date = String(body.date ?? '').trim() || DEFAULT_DEMO_DATE;
@@ -1425,6 +1566,22 @@ app.post('/api/gate/scan-qr', async (c) => {
         errorVi: 'Không tìm thấy hồ sơ container gắn với mã QR này.',
       },
       404
+    );
+  }
+
+  if (row.tas_status === 'GATE_OUT_CLOSED') {
+    return c.json(
+      {
+        ok: false,
+        verified: false,
+        code: 'ALREADY_GATED_OUT',
+        eirNo: row.eir_no,
+        error: `Container ${row.container_no} has already cleared Gate C (${row.eir_no ?? 'e-EIR closed'}).`,
+        errorEn: `Already Gated Out: ${row.container_no} already exited with ${row.eir_no ?? 'closed e-EIR'}.`,
+        errorVi: `Đã qua cổng trước đó: ${row.container_no} đã đóng phiếu ${row.eir_no ?? 'e-EIR'}, không thể quét lặp QR.`,
+        container: mapContainerRow(row),
+      },
+      409
     );
   }
 
@@ -1575,6 +1732,93 @@ app.post('/api/gate/scan-qr', async (c) => {
     container: mapContainerRow(updatedRow),
     webhook,
   });
+});
+
+// 9b. GET /api/eir/:eirNo — Retrieve Immutable Signed JSON e-EIR from Cloudflare R2 (D1 fallback)
+app.get('/api/eir/:eirNo', async (c) => {
+  await ensureSchemaAndSeed(c.env, DEFAULT_DEMO_DATE);
+  const eirNo = (c.req.param('eirNo') ?? '').trim();
+  const row = await c.env.DB.prepare(
+    'SELECT * FROM eir_records WHERE eir_no = ? LIMIT 1'
+  )
+    .bind(eirNo)
+    .first<{
+      eir_no: string;
+      container_id: string;
+      container_no: string;
+      bl_no: string;
+      truck_plate: string;
+      slot_label: string;
+      yard_block: string;
+      dual_export_container_no: string | null;
+      gate_lane: string;
+      processing_sec: number;
+      r2_object_key: string | null;
+      signature_hash: string;
+      closed_at: string;
+    }>();
+
+  if (!row) {
+    return c.json(
+      {
+        ok: false,
+        code: 'EIR_NOT_FOUND',
+        error: `e-EIR '${eirNo}' not found.`,
+      },
+      404
+    );
+  }
+
+  const downloadMode = c.req.query('download') === '1';
+  const headers: Record<string, string> = {
+    'Content-Type': 'application/json; charset=utf-8',
+  };
+  if (downloadMode) {
+    headers['Content-Disposition'] = `attachment; filename="${row.eir_no}.json"`;
+  }
+
+  if (
+    row.r2_object_key &&
+    c.env.E_DOCS_BUCKET &&
+    typeof c.env.E_DOCS_BUCKET.get === 'function'
+  ) {
+    try {
+      const obj = await c.env.E_DOCS_BUCKET.get(row.r2_object_key);
+      if (obj) {
+        const text = await obj.text();
+        headers['X-EIR-Source'] = 'cloudflare-r2';
+        return new Response(text, { status: 200, headers });
+      }
+    } catch {
+      // Fall back to D1 record
+    }
+  }
+
+  headers['X-EIR-Source'] = 'cloudflare-d1-fallback';
+  return new Response(
+    JSON.stringify(
+      {
+        documentType: 'ELECTRONIC_EQUIPMENT_INTERCHANGE_RECEIPT',
+        terminal: 'Tan Cang - Cat Lai (VNSGN)',
+        eirNo: row.eir_no,
+        containerId: row.container_id,
+        containerNo: row.container_no,
+        blNo: row.bl_no,
+        truckPlate: row.truck_plate,
+        slotLabel: row.slot_label,
+        yardBlock: row.yard_block,
+        dualExportContainerNo: row.dual_export_container_no,
+        gateLane: row.gate_lane,
+        processingSec: row.processing_sec,
+        r2ObjectKey: row.r2_object_key,
+        signatureHash: row.signature_hash,
+        closedAt: row.closed_at,
+      },
+      null,
+      2
+    ),
+    { status: 200, headers }
+  );
 });
 
 // 10. POST /api/edifact/parse — Layer 3 UN/EDIFACT (COPRAR/BAPLIE/CODECO) -> Canonical JSON

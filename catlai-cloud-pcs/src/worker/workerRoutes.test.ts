@@ -192,6 +192,11 @@ async function createTestHarness() {
       put: async (key: string, value: unknown) => {
         r2Objects.set(key, String(value));
       },
+      get: async (key: string) => {
+        const val = r2Objects.get(key);
+        if (val === undefined) return null;
+        return { text: async () => val };
+      },
     },
     ASSETS: {
       fetch: async () => new Response('SPA index.html', { status: 200 }),
@@ -283,9 +288,13 @@ describe('Cat Lai Cloud PCS & TAS Worker REST API + Durable Object (Phase 2 Fina
     expect(fullSlotRes.status).toBe(409);
     const fullSlotJson = (await fullSlotRes.json()) as {
       code: string;
+      errorEn: string;
+      errorVi: string;
       advisorySlots: TasSlot[];
     };
     expect(fullSlotJson.code).toBe('SLOT_FULL');
+    expect(fullSlotJson.errorEn).toContain('153/153');
+    expect(fullSlotJson.errorVi).toContain('153/153');
     expect(fullSlotJson.advisorySlots[0].slotIndex).toBe(5);
 
     // Book shoulder slot 5 -> SOFT_HOLD until Customs + Payment complete
@@ -355,6 +364,74 @@ describe('Cat Lai Cloud PCS & TAS Worker REST API + Durable Object (Phase 2 Fina
     expect(scanJson.processingTimeSec).toBe(120.0);
     expect(scanJson.container.tasStatus).toBe('GATE_OUT_CLOSED');
     expect(harness.r2Objects.has(scanJson.eir.r2ObjectKey)).toBe(true);
+
+    // Re-scanning an already gated-out container returns HTTP 409 ALREADY_GATED_OUT
+    const rescanRes = await harness.callApi('/api/gate/scan-qr', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ qrToken, scannedPlate: '51C-777.88' }),
+    });
+    expect(rescanRes.status).toBe(409);
+    const rescanJson = (await rescanRes.json()) as { code: string };
+    expect(rescanJson.code).toBe('ALREADY_GATED_OUT');
+
+    // Downloading e-EIR reads directly from R2
+    const eirDownloadRes = await harness.callApi(`/api/eir/${scanJson.eir.eirNo}?download=1`);
+    expect(eirDownloadRes.status).toBe(200);
+    expect(eirDownloadRes.headers.get('X-EIR-Source')).toBe('cloudflare-r2');
+    const eirDoc = (await eirDownloadRes.json()) as { eirNo: string; containerNo: string };
+    expect(eirDoc.eirNo).toBe(scanJson.eir.eirNo);
+    expect(eirDoc.containerNo).toBe(validCno);
+  });
+
+  it('prevents duplicate container ingest, revokes QR on customs HOLD, and frees slot on POST /api/tas/cancel', async () => {
+    const stateRes = await harness.callApi('/api/state?date=2026-12-02');
+    const stateBody = (await stateRes.json()) as AppStateResponse;
+    const confirmed = stateBody.containers.find((c) => c.tasStatus === 'CONFIRMED');
+    expect(confirmed).toBeDefined();
+
+    // Duplicate container ingest rejected with 409
+    const dupRes = await harness.callApi('/api/containers/ingest', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ containerNo: confirmed!.containerNo }),
+    });
+    expect(dupRes.status).toBe(409);
+    const dupJson = (await dupRes.json()) as { code: string };
+    expect(dupJson.code).toBe('DUPLICATE_CONTAINER');
+
+    // Customs HOLD on CONFIRMED container revokes QR and demotes to SOFT_HOLD
+    const holdRes = await harness.callApi(`/api/containers/${confirmed!.id}/customs`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ status: 'HOLD' }),
+    });
+    expect(holdRes.status).toBe(200);
+    const holdJson = (await holdRes.json()) as {
+      container: { tasStatus: string; qrToken: string | null };
+    };
+    expect(holdJson.container.tasStatus).toBe('SOFT_HOLD');
+    expect(holdJson.container.qrToken).toBeNull();
+
+    // Free cancellation releases slot capacity back to pool
+    const beforeAvail = stateBody.slots[confirmed!.bookedSlot!].available;
+    const cancelRes = await harness.callApi('/api/tas/cancel', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ containerId: confirmed!.id }),
+    });
+    expect(cancelRes.status).toBe(200);
+    const cancelJson = (await cancelRes.json()) as {
+      ok: boolean;
+      cancelled: boolean;
+      slots: TasSlot[];
+      container: { tasStatus: string; bookedSlot: number | null };
+    };
+    expect(cancelJson.ok).toBe(true);
+    expect(cancelJson.cancelled).toBe(true);
+    expect(cancelJson.container.tasStatus).toBe('UNBOOKED');
+    expect(cancelJson.container.bookedSlot).toBeNull();
+    expect(cancelJson.slots[confirmed!.bookedSlot!].available).toBe(beforeAvail + 1);
   });
 
   it('expires T-4h SOFT_HOLD reservations, parses EDIFACT via API, and resets 153/h demo state', async () => {

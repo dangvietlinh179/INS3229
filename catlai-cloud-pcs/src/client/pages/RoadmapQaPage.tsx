@@ -418,11 +418,11 @@ export default function RoadmapQaPage(): React.ReactElement {
           {/* Clean Light Timeline Bar */}
           <div className="rounded-xl bg-white border border-slate-200/90 p-5 space-y-3">
             <div className="flex flex-wrap justify-between gap-2 text-xs font-mono text-slate-500">
-              <span>M0 · Start</span>
-              <span>M6 · Go/No-Go</span>
-              <span>M15 · Pilot Gate</span>
-              <span>M27 · Full Scale</span>
-              <span>M36 · 3-Mo Audit</span>
+              <span>{t('M0 · Start', 'M0 · Khởi động')}</span>
+              <span>{t('M6 · Go/No-Go', 'M6 · Chốt phạm vi')}</span>
+              <span>{t('M15 · Pilot Gate', 'M15 · Nghiệm thu Thí điểm')}</span>
+              <span>{t('M27 · Full Scale', 'M27 · Toàn cảng')}</span>
+              <span>{t('M36 · 3-Mo Audit', 'M36 · Kiểm toán KPI')}</span>
             </div>
             <div className="grid grid-cols-12 gap-1 h-2.5 rounded-full overflow-hidden bg-slate-100">
               <div className="col-span-2 bg-sky-500 rounded-l-full" />
@@ -545,7 +545,7 @@ export default function RoadmapQaPage(): React.ReactElement {
                         : 'bg-amber-100 text-amber-800'
                     }`}
                   >
-                    {selectedRisk.id} · Score {selectedRisk.score}/25 (L={selectedRisk.likelihood}, I={selectedRisk.impact})
+                    {selectedRisk.id} · {t('Score', 'Điểm')} {selectedRisk.score}/25 (L={selectedRisk.likelihood}, I={selectedRisk.impact})
                   </span>
                 </div>
                 <h4 className="font-bold text-slate-900 text-sm">
@@ -743,12 +743,12 @@ export default function RoadmapQaPage(): React.ReactElement {
                   <button type="button" onClick={() => setHaAnhDrill((p) => ({ ...p, phi: 0.9, ev: 0.01, customFeeOverride: 11667.84 }))} className="px-2.5 py-1 rounded-md bg-amber-50 text-amber-800 hover:bg-amber-100 cursor-pointer">Portbase €0.40</button>
                 </div>
                 <div className="grid grid-cols-2 sm:grid-cols-6 gap-2.5 text-xs">
-                  <label><span className="text-slate-500 block mb-1">φ</span><input type="number" step={0.05} min={0} max={1} value={haAnhDrill.phi} onChange={(e) => setHaAnhDrill((p) => ({ ...p, phi: Number(e.target.value) }))} className="w-full rounded-lg border border-slate-200 px-2 py-1.5 font-mono" /></label>
-                  <label><span className="text-slate-500 block mb-1">ev</span><input type="number" step={0.005} min={0} max={0.2} value={haAnhDrill.ev} onChange={(e) => setHaAnhDrill((p) => ({ ...p, ev: Number(e.target.value) }))} className="w-full rounded-lg border border-slate-200 px-2 py-1.5 font-mono" /></label>
-                  <label><span className="text-slate-500 block mb-1">Wage (₫/h)</span><input type="number" step={5000} value={haAnhDrill.wagePerHour} onChange={(e) => setHaAnhDrill((p) => ({ ...p, wagePerHour: Number(e.target.value) }))} className="w-full rounded-lg border border-slate-200 px-2 py-1.5 font-mono" /></label>
-                  <label><span className="text-slate-500 block mb-1">CAPEX (bn)</span><input type="number" step={2} value={haAnhDrill.capexBn} onChange={(e) => setHaAnhDrill((p) => ({ ...p, capexBn: Number(e.target.value), customFeeOverride: null }))} className="w-full rounded-lg border border-slate-200 px-2 py-1.5 font-mono" /></label>
-                  <label><span className="text-slate-500 block mb-1">OPEX (bn)</span><input type="number" step={1} value={haAnhDrill.opexBn} onChange={(e) => setHaAnhDrill((p) => ({ ...p, opexBn: Number(e.target.value), customFeeOverride: null }))} className="w-full rounded-lg border border-slate-200 px-2 py-1.5 font-mono" /></label>
-                  <label><span className="text-slate-500 block mb-1">r</span><input type="number" step={0.01} min={0.02} max={0.25} value={haAnhDrill.discountRate} onChange={(e) => setHaAnhDrill((p) => ({ ...p, discountRate: Number(e.target.value), customFeeOverride: null }))} className="w-full rounded-lg border border-slate-200 px-2 py-1.5 font-mono" /></label>
+                  <label><span className="text-slate-500 block mb-1">{t('QR Share φ', 'Tỷ lệ QR φ')}</span><input type="number" step={0.05} min={0} max={1} value={haAnhDrill.phi} onChange={(e) => setHaAnhDrill((p) => ({ ...p, phi: Number(e.target.value) }))} className="w-full rounded-lg border border-slate-200 px-2 py-1.5 font-mono" /></label>
+                  <label><span className="text-slate-500 block mb-1">{t('Error ev', 'Lỗi QR ev')}</span><input type="number" step={0.005} min={0} max={0.2} value={haAnhDrill.ev} onChange={(e) => setHaAnhDrill((p) => ({ ...p, ev: Number(e.target.value) }))} className="w-full rounded-lg border border-slate-200 px-2 py-1.5 font-mono" /></label>
+                  <label><span className="text-slate-500 block mb-1">{t('Wage (₫/h)', 'Lương (₫/h)')}</span><input type="number" step={5000} value={haAnhDrill.wagePerHour} onChange={(e) => setHaAnhDrill((p) => ({ ...p, wagePerHour: Number(e.target.value) }))} className="w-full rounded-lg border border-slate-200 px-2 py-1.5 font-mono" /></label>
+                  <label><span className="text-slate-500 block mb-1">{t('CAPEX (bn)', 'CAPEX (tỷ)')}</span><input type="number" step={2} value={haAnhDrill.capexBn} onChange={(e) => setHaAnhDrill((p) => ({ ...p, capexBn: Number(e.target.value), customFeeOverride: null }))} className="w-full rounded-lg border border-slate-200 px-2 py-1.5 font-mono" /></label>
+                  <label><span className="text-slate-500 block mb-1">{t('OPEX (bn)', 'OPEX (tỷ)')}</span><input type="number" step={1} value={haAnhDrill.opexBn} onChange={(e) => setHaAnhDrill((p) => ({ ...p, opexBn: Number(e.target.value), customFeeOverride: null }))} className="w-full rounded-lg border border-slate-200 px-2 py-1.5 font-mono" /></label>
+                  <label><span className="text-slate-500 block mb-1">{t('Discount r', 'Chiết khấu r')}</span><input type="number" step={0.01} min={0.02} max={0.25} value={haAnhDrill.discountRate} onChange={(e) => setHaAnhDrill((p) => ({ ...p, discountRate: Number(e.target.value), customFeeOverride: null }))} className="w-full rounded-lg border border-slate-200 px-2 py-1.5 font-mono" /></label>
                 </div>
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-3.5">
                   <FormulaCard
@@ -783,11 +783,11 @@ export default function RoadmapQaPage(): React.ReactElement {
                   <button type="button" onClick={() => setBaoChauDrill((p) => ({ ...p, orgsN: 6000, wBarMin: 0.3124 }))} className="px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-800 hover:bg-emerald-100 cursor-pointer">S3 To-Be (n=6000)</button>
                 </div>
                 <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5 text-xs">
-                  <label><span className="text-slate-500 block mb-1">Parties n</span><input type="number" min={2} max={10000} value={baoChauDrill.orgsN} onChange={(e) => setBaoChauDrill((p) => ({ ...p, orgsN: Number(e.target.value) }))} className="w-full rounded-lg border border-slate-200 px-2 py-1.5 font-mono" /></label>
-                  <label><span className="text-slate-500 block mb-1">Wait W̄ (m)</span><input type="number" step={0.1} min={0} value={baoChauDrill.wBarMin} onChange={(e) => setBaoChauDrill((p) => ({ ...p, wBarMin: Number(e.target.value) }))} className="w-full rounded-lg border border-slate-200 px-2 py-1.5 font-mono" /></label>
-                  <label><span className="text-slate-500 block mb-1">Yard idle (m)</span><input type="number" value={baoChauDrill.tidleYardMin} onChange={(e) => setBaoChauDrill((p) => ({ ...p, tidleYardMin: Number(e.target.value) }))} className="w-full rounded-lg border border-slate-200 px-2 py-1.5 font-mono" /></label>
-                  <label><span className="text-slate-500 block mb-1">Fuel (L/h)</span><input type="number" step={0.1} value={baoChauDrill.fuelRate} onChange={(e) => setBaoChauDrill((p) => ({ ...p, fuelRate: Number(e.target.value) }))} className="w-full rounded-lg border border-slate-200 px-2 py-1.5 font-mono" /></label>
-                  <label><span className="text-slate-500 block mb-1">EF (kg/L)</span><input type="number" step={0.02} value={baoChauDrill.co2Factor} onChange={(e) => setBaoChauDrill((p) => ({ ...p, co2Factor: Number(e.target.value) }))} className="w-full rounded-lg border border-slate-200 px-2 py-1.5 font-mono" /></label>
+                  <label><span className="text-slate-500 block mb-1">{t('Parties n', 'Số bên n')}</span><input type="number" min={2} max={10000} value={baoChauDrill.orgsN} onChange={(e) => setBaoChauDrill((p) => ({ ...p, orgsN: Number(e.target.value) }))} className="w-full rounded-lg border border-slate-200 px-2 py-1.5 font-mono" /></label>
+                  <label><span className="text-slate-500 block mb-1">{t('Wait W̄ (m)', 'Chờ W̄ (p)')}</span><input type="number" step={0.1} min={0} value={baoChauDrill.wBarMin} onChange={(e) => setBaoChauDrill((p) => ({ ...p, wBarMin: Number(e.target.value) }))} className="w-full rounded-lg border border-slate-200 px-2 py-1.5 font-mono" /></label>
+                  <label><span className="text-slate-500 block mb-1">{t('Yard idle (m)', 'Chờ bãi (p)')}</span><input type="number" value={baoChauDrill.tidleYardMin} onChange={(e) => setBaoChauDrill((p) => ({ ...p, tidleYardMin: Number(e.target.value) }))} className="w-full rounded-lg border border-slate-200 px-2 py-1.5 font-mono" /></label>
+                  <label><span className="text-slate-500 block mb-1">{t('Fuel (L/h)', 'Dầu (L/h)')}</span><input type="number" step={0.1} value={baoChauDrill.fuelRate} onChange={(e) => setBaoChauDrill((p) => ({ ...p, fuelRate: Number(e.target.value) }))} className="w-full rounded-lg border border-slate-200 px-2 py-1.5 font-mono" /></label>
+                  <label><span className="text-slate-500 block mb-1">{t('EF (kg/L)', 'Hệ số EF')}</span><input type="number" step={0.02} value={baoChauDrill.co2Factor} onChange={(e) => setBaoChauDrill((p) => ({ ...p, co2Factor: Number(e.target.value) }))} className="w-full rounded-lg border border-slate-200 px-2 py-1.5 font-mono" /></label>
                 </div>
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-3.5">
                   <FormulaCard
@@ -822,13 +822,13 @@ export default function RoadmapQaPage(): React.ReactElement {
                   <button type="button" onClick={() => { setTuyenFluidParams({ ...AS_IS_PARAMS, N: 2041, s: 2.0 }); setTuyenRhoStar(0.85); setTuyenDesWait(0.5775); }} className="px-2.5 py-1 rounded-md bg-slate-100 hover:bg-slate-200 cursor-pointer">+30% Demand</button>
                 </div>
                 <div className="grid grid-cols-2 sm:grid-cols-6 gap-2.5 text-xs">
-                  <label><span className="text-slate-500 block mb-1">N</span><input type="number" step={10} value={tuyenFluidParams.N} onChange={(e) => setTuyenFluidParams((p) => ({ ...p, N: Number(e.target.value) }))} className="w-full rounded-lg border border-slate-200 px-2 py-1.5 font-mono" /></label>
-                  <label><span className="text-slate-500 block mb-1">Lanes L</span><input type="number" min={1} max={12} value={tuyenFluidParams.L} onChange={(e) => setTuyenFluidParams((p) => ({ ...p, L: Number(e.target.value) }))} className="w-full rounded-lg border border-slate-200 px-2 py-1.5 font-mono" /></label>
-                  <label><span className="text-slate-500 block mb-1">s (min)</span><input type="number" step={0.25} min={0.5} value={tuyenFluidParams.s} onChange={(e) => setTuyenFluidParams((p) => ({ ...p, s: Number(e.target.value) }))} className="w-full rounded-lg border border-slate-200 px-2 py-1.5 font-mono" /></label>
-                  <label><span className="text-slate-500 block mb-1">ρ*</span><input type="number" step={0.05} min={0.5} max={1.0} value={tuyenRhoStar} onChange={(e) => setTuyenRhoStar(Number(e.target.value))} className="w-full rounded-lg border border-slate-200 px-2 py-1.5 font-mono" /></label>
-                  <label><span className="text-slate-500 block mb-1">DES W̄</span><input type="number" step={0.1} min={0} value={tuyenDesWait} onChange={(e) => setTuyenDesWait(Number(e.target.value))} className="w-full rounded-lg border border-slate-200 px-2 py-1.5 font-mono" /></label>
+                  <label><span className="text-slate-500 block mb-1">{t('Trucks N', 'Số xe N')}</span><input type="number" step={10} value={tuyenFluidParams.N} onChange={(e) => setTuyenFluidParams((p) => ({ ...p, N: Number(e.target.value) }))} className="w-full rounded-lg border border-slate-200 px-2 py-1.5 font-mono" /></label>
+                  <label><span className="text-slate-500 block mb-1">{t('Lanes L', 'Số làn L')}</span><input type="number" min={1} max={12} value={tuyenFluidParams.L} onChange={(e) => setTuyenFluidParams((p) => ({ ...p, L: Number(e.target.value) }))} className="w-full rounded-lg border border-slate-200 px-2 py-1.5 font-mono" /></label>
+                  <label><span className="text-slate-500 block mb-1">{t('Service s (m)', 'Phục vụ s (p)')}</span><input type="number" step={0.25} min={0.5} value={tuyenFluidParams.s} onChange={(e) => setTuyenFluidParams((p) => ({ ...p, s: Number(e.target.value) }))} className="w-full rounded-lg border border-slate-200 px-2 py-1.5 font-mono" /></label>
+                  <label><span className="text-slate-500 block mb-1">{t('Quota ρ*', 'Hạn ngạch ρ*')}</span><input type="number" step={0.05} min={0.5} max={1.0} value={tuyenRhoStar} onChange={(e) => setTuyenRhoStar(Number(e.target.value))} className="w-full rounded-lg border border-slate-200 px-2 py-1.5 font-mono" /></label>
+                  <label><span className="text-slate-500 block mb-1">{t('DES Wait W̄', 'Chờ DES W̄')}</span><input type="number" step={0.1} min={0} value={tuyenDesWait} onChange={(e) => setTuyenDesWait(Number(e.target.value))} className="w-full rounded-lg border border-slate-200 px-2 py-1.5 font-mono" /></label>
                   <label>
-                    <span className="text-slate-500 block mb-1">Slot t</span>
+                    <span className="text-slate-500 block mb-1">{t('Slot t', 'Khung giờ t')}</span>
                     <select value={inspectedSlotIdx} onChange={(e) => setInspectedSlotIdx(Number(e.target.value))} className="w-full rounded-lg border border-slate-200 px-2 py-1.5 font-mono bg-white">
                       {SLOT_LABELS.map((lbl, idx) => <option key={lbl} value={idx}>{lbl.slice(0, 5)}</option>)}
                     </select>

@@ -54,7 +54,7 @@ const SAMPLE_EDIFACT_MESSAGES = [
       "LOC+11+VNSGN:139:6:TAN CANG CAT LAI'",
       "DTM+132:202612020600:203'",
       "NAD+CA+MAEU:172:20'",
-      "EQD+CN+MAEU8402159+45G1:102:5++2+5'",
+      "EQD+CN+MAEU8402153+45G1:102:5++2+5'",
       "RFF+BM:MAEU26904182'",
       "LOC+147+B040282::5'",
       "MEA+AAE+G+KGM:24850'",
@@ -78,7 +78,7 @@ const SAMPLE_EDIFACT_MESSAGES = [
       "TDT+20+612E+1++ONEU:172:20+++3FQA8:103::ONE HARBOUR'",
       "LOC+11+VNSGN:139:6'",
       "LOC+147+0220484::5'",
-      "EQD+CN+ONEU5193040+45G1:102:5+++5'",
+      "EQD+CN+ONEU5193043+45G1:102:5+++5'",
       "RFF+BM:ONEYSGN049281'",
       "MEA+WT++KGM:26100'",
       "UNT+9+1'",
@@ -244,6 +244,16 @@ export const PcsPortalPage: React.FC<PcsPortalPageProps> = ({
     );
   }, [visibleContainers, selectedContainerId, stateData]);
 
+  // Keep Forwarder & Customs inputs synced with the currently selected container
+  useEffect(() => {
+    if (!selectedContainer) return;
+    setDelegatePlate(selectedContainer.truckPlate || '51C-889.24');
+    if (selectedContainer.truckerTenant) {
+      setDelegateTruckerId(selectedContainer.truckerTenant);
+    }
+    setDeclarationInput(selectedContainer.declarationNo || '106482910440');
+  }, [selectedContainer?.id]);
+
   const isoCheck = useMemo(
     () => validateContainerNumber(containerInput),
     [containerInput]
@@ -287,7 +297,7 @@ export const PcsPortalPage: React.FC<PcsPortalPageProps> = ({
           shippingLine: lineTenant?.name ?? 'Maersk Line Vietnam',
           tenantId: lineTenant?.id,
           forwarderTenant:
-            forwarderTarget || forwarderTenants[0]?.id || 'tenant-fwd-vietfracht',
+            forwarderTarget || forwarderTenants[0]?.id || 'tenant-vietfracht',
           sizeType: sizeTypeInput,
           yardBlock: yardBlockInput,
         }),
@@ -431,7 +441,7 @@ export const PcsPortalPage: React.FC<PcsPortalPageProps> = ({
     setBanner(null);
     try {
       const targetTrucker =
-        delegateTruckerId || truckerTenants[0]?.id || 'tenant-trk-tancang';
+        delegateTruckerId || truckerTenants[0]?.id || 'tenant-tancang-truck';
       const res = await fetch(`/api/containers/${selectedContainer.id}/delegate`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },

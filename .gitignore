@@ -21,7 +21,8 @@ __pycache__/
 .venv/
 venv/
 
-# Logs & OS artifacts
+# Logs, Office lock files & OS artifacts
 *.log
+~$*
 .DS_Store
 Thumbs.db
